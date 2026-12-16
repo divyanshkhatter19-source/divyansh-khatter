@@ -40,7 +40,7 @@ export interface Project {
 
 export interface HackathonEntry {
   name: string;
-  /** ISO date, used for <time>. */
+  /** ISO date, used for <time>. The first day, if it ran for more than one. */
   date: string;
   dateLabel: string;
   detail: string;
@@ -258,6 +258,12 @@ export const hackathons = {
       date: '2026-11-20',
       dateLabel: '20 November 2026',
       detail: 'Run under the Google Student Ambassador Program at Rishihood University.',
+    },
+    {
+      name: 'Caffeine Code 2026',
+      date: '2026-11-28',
+      dateLabel: '28–29 November 2026',
+      detail: 'A 24-hour hackathon organised by GDG on Campus, Rishihood University.',
     },
   ] satisfies HackathonEntry[],
   more: 'And many more.',
