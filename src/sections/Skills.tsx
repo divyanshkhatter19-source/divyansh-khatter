@@ -8,9 +8,8 @@ export function Skills() {
         <h2 id="skills-heading" className="room__title" data-reveal="lines">
           What I work with
         </h2>
-        <h3 className="skills__group">{skills.strongest.name}</h3>
-        <ul className="skills skills--strongest" data-reveal="items">
-          {skills.strongest.skills.map((s) => (
+        <ul className="skills skills--main" data-reveal="items">
+          {skills.main.map((s) => (
             <li key={s.name}>
               <span className="skills__name">{s.name}</span>
               <span className="skills__proof">{s.proof}</span>

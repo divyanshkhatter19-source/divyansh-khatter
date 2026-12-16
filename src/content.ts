@@ -49,9 +49,9 @@ export interface HackathonEntry {
   detail: string;
 }
 
-export interface SkillGroup {
+export interface Skill {
   name: string;
-  skills: { name: string; proof?: string }[];
+  proof?: string;
 }
 
 export const site = {
@@ -65,8 +65,9 @@ export const person = {
   firstName: 'Divyansh',
   lastName: 'Khatter',
   pitch: 'I build websites that stay open in your mind.',
+  /** \u2011 is a hyphen that keeps “AI-assisted” on one line. */
   intro:
-    'First-year B.Tech CS & AI student at Newton School of Technology, Delhi NCR. I’m from Jaipur. I design the screen, write the code behind it and put it live.',
+    'First-year B.Tech CS & AI student at Newton School of Technology, Delhi NCR. I’m from Jaipur. I design websites and build them with AI\u2011assisted development.',
   /** Only shown with the 3D, where the objects respond. */
   hint: 'Drag any 3D object.',
   email: 'divyanshkhatter19@gmail.com',
@@ -257,20 +258,17 @@ export const projects: Project[] = [
   },
 ];
 
-export const skills: { strongest: SkillGroup; also: SkillGroup; note: string } = {
-  strongest: {
-    name: 'Strongest',
-    skills: [
-      { name: 'Front-end design', proof: 'Every screen on this site' },
-      { name: 'React', proof: 'Bake Hugs, CreatorOps, AmBEr' },
-      { name: 'JavaScript', proof: 'Commit Criminals, The Reader Side' },
-      { name: 'TypeScript', proof: 'Bake Hugs, CreatorOps, AmBEr' },
-      { name: 'three.js / React Three Fiber', proof: 'Bake Hugs, AmBEr, this palace' },
-      { name: 'WebGL', proof: 'The shaders you are scrolling through' },
-      { name: 'GSAP', proof: 'Bake Hugs, AmBEr, this site' },
-      { name: 'Node.js', proof: 'The CreatorOps backend' },
-    ],
-  },
+export const skills: { main: Skill[]; also: { name: string; skills: Skill[] }; note: string } = {
+  main: [
+    { name: 'Front-end design', proof: 'Every screen on this site' },
+    { name: 'React', proof: 'Bake Hugs, CreatorOps, AmBEr' },
+    { name: 'JavaScript', proof: 'Commit Criminals, The Reader Side' },
+    { name: 'TypeScript', proof: 'Bake Hugs, CreatorOps, AmBEr' },
+    { name: 'three.js / React Three Fiber', proof: 'Bake Hugs, AmBEr, this palace' },
+    { name: 'WebGL', proof: 'The shaders you are scrolling through' },
+    { name: 'GSAP', proof: 'Bake Hugs, AmBEr, this site' },
+    { name: 'Node.js', proof: 'The CreatorOps backend' },
+  ],
   also: {
     name: 'Also',
     skills: [{ name: 'Python' }, { name: 'Bash' }, { name: 'Applied AI' }],

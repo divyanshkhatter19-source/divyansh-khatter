@@ -256,7 +256,11 @@ main {
   margin-top: 0.75rem;
 }
 
-.skills--strongest li {
+.skills--main {
+  margin-top: 2rem;
+}
+
+.skills--main li {
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: baseline;
@@ -265,7 +269,7 @@ main {
   border-top: 2px solid color-mix(in srgb, var(--ink) 18%, transparent);
 }
 
-.skills--strongest .skills__name {
+.skills--main .skills__name {
   font-size: var(--step-2);
   font-weight: 800;
   font-stretch: 104%;
@@ -274,7 +278,7 @@ main {
   transition: font-stretch var(--t-base) var(--ease-settle);
 }
 
-.skills--strongest li:hover .skills__name {
+.skills--main li:hover .skills__name {
   font-stretch: 125%;
 }
 
@@ -524,7 +528,7 @@ main {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .skills--strongest li {
+  .skills--main li {
     grid-template-columns: minmax(0, 1fr);
   }
 
