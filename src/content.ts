@@ -14,11 +14,14 @@ export type RoomId =
   | 'about'
   | 'contact';
 
-export interface Screen {
+export interface Picture {
   src: string;
   alt: string;
   width: number;
   height: number;
+}
+
+export interface Screen extends Picture {
   kind: 'desktop' | 'phone';
 }
 
@@ -44,6 +47,8 @@ export interface HackathonEntry {
   date: string;
   dateLabel: string;
   detail: string;
+  /** Something from the event that visitors can open and use. */
+  built?: { name: string; text: string; url: string; screen: Picture };
 }
 
 export interface SkillGroup {
@@ -252,6 +257,17 @@ export const hackathons = {
       date: '2026-10-31',
       dateLabel: '31 October 2026',
       detail: 'In person, with Rishihood University.',
+      built: {
+        name: 'Commit Criminals',
+        text: 'My team of four built Commit Criminals. Paste a link to a GitHub issue or pull request, and it checks each claim against the repository’s code, tests, docs and commit history. After the event, I redesigned the interface and put it live.',
+        url: 'https://commit-criminals.vercel.app/',
+        screen: {
+          src: '/work/commit-criminals.webp',
+          alt: 'Commit Criminals: the headline “Check the report before you chase the bug” beside a 3D table of numbered claims and their evidence',
+          width: 1440,
+          height: 840,
+        },
+      },
     },
     {
       name: 'Game On Night: Imagine the Impossible',

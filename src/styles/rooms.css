@@ -330,6 +330,18 @@ main {
   margin-block: 0.15rem 0.3rem;
 }
 
+.events__built {
+  margin-top: 1rem;
+}
+
+.events__built .screens {
+  margin-top: 1.5rem;
+}
+
+.events__built .actions {
+  margin-block: 1.5rem 1rem;
+}
+
 .events__item--more {
   padding-bottom: 0;
   font-size: var(--step-1);
