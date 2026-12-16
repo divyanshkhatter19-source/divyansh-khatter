@@ -34,7 +34,7 @@ export function CaseStudy({ project, onShowScreens }: Props) {
             <p>{project.problem}</p>
           </section>
           <section>
-            <h4>What I built</h4>
+            <h4>{project.byTeam ? 'What we built' : 'What I built'}</h4>
             <ul>
               {project.built.map((b) => (
                 <li key={b}>{b}</li>

@@ -1,6 +1,4 @@
-import { hackathons, type HackathonEntry } from '../content';
-import { Button } from '../ui/Button';
-import { ScreenLink } from '../ui/ScreenLink';
+import { hackathons } from '../content';
 import { Still } from '../ui/Still';
 
 export function Hackathons() {
@@ -14,20 +12,11 @@ export function Hackathons() {
           {hackathons.body}
         </p>
         <ol className="events" data-reveal="items">
-          {hackathons.entries.map((e: HackathonEntry) => (
+          {hackathons.entries.map((e) => (
             <li key={e.name} className="events__item">
               <time dateTime={e.date}>{e.dateLabel}</time>
               <h3>{e.name}</h3>
               <p>{e.detail}</p>
-              {e.built && (
-                <div className="events__built">
-                  <p>{e.built.text}</p>
-                  <ScreenLink href={e.built.url} screen={e.built.screen} />
-                  <div className="actions">
-                    <Button href={e.built.url}>Visit {e.built.name}</Button>
-                  </div>
-                </div>
-              )}
             </li>
           ))}
           <li className="events__item events__item--more">{hackathons.more}</li>

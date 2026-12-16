@@ -132,6 +132,7 @@ export async function buildAtlas(kit: Kit, count: number, onProgress: (done: num
     () => fromSurface(kit.cookie, random),
     () => fromSurface(kit.ledger, random),
     () => fromSurface(kit.molecule, random),
+    () => fromSurface(kit.marker, random),
     () => fromSurface(kit.brackets, random),
     () => ring(random),
     () => dial,

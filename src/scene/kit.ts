@@ -1,6 +1,6 @@
 import type { BufferGeometry } from 'three';
 import { at } from './at';
-import { buildBrackets, buildCookie, buildLedger, buildMolecule, buildStack } from './objects/geometry';
+import { buildBrackets, buildCookie, buildLedger, buildMarker, buildMolecule, buildStack } from './objects/geometry';
 import {
   buildBay,
   buildCity,
@@ -13,6 +13,7 @@ import {
   gates,
   shelveBooks,
 } from './palace/courts';
+import { COURTS } from './path';
 import { pause } from './pause';
 
 export const LIBRARY_LENGTH = 18;
@@ -22,6 +23,7 @@ export interface Kit {
   cookie: BufferGeometry;
   ledger: BufferGeometry;
   molecule: BufferGeometry;
+  marker: BufferGeometry;
   brackets: BufferGeometry;
   stack: BufferGeometry;
   gates: BufferGeometry[];
@@ -38,7 +40,7 @@ export interface Kit {
 
 /** Builds one piece per task, so the page still scrolls and answers taps while the palace goes up. */
 export async function buildKit(onProgress: (done: number) => void): Promise<Kit> {
-  const STEPS = 23;
+  const STEPS = 26;
   let finished = 0;
   const step = async <T>(make: () => T): Promise<T> => {
     const piece = make();
@@ -50,7 +52,7 @@ export async function buildKit(onProgress: (done: number) => void): Promise<Kit>
   const gateParts: BufferGeometry[] = [];
   for (const paint of gates) gateParts.push(await step(() => buildGate(paint)));
   const courts: BufferGeometry[] = [];
-  for (let i = 0; i < 4; i++) courts.push(await step(() => buildCourt(at(gates, i))));
+  for (let i = 0; i < COURTS; i++) courts.push(await step(() => buildCourt(at(gates, i))));
 
   return {
     gates: gateParts,
@@ -58,6 +60,7 @@ export async function buildKit(onProgress: (done: number) => void): Promise<Kit>
     cookie: await step(buildCookie),
     ledger: await step(buildLedger),
     molecule: await step(buildMolecule),
+    marker: await step(buildMarker),
     brackets: await step(buildBrackets),
     stack: await step(buildStack),
     facade: await step(buildFacade),

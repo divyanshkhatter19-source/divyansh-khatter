@@ -179,8 +179,9 @@ const tiltedRest = { ledger: 0.96 };
 
 /** Where the small hero objects float: screen x, screen y, distance in front of the palace. Wide, then tall. */
 const heroSlots: { room: RoomId; wide: [number, number, number]; tall: [number, number, number]; scale: number; radius: number }[] = [
-  { room: 'bake-hugs', wide: [0.3, 0.46, 14], tall: [-0.5, 0.64, 18], scale: 1, radius: 1.3 },
-  { room: 'amber', wide: [0.76, 0.5, 15], tall: [0.56, 0.66, 18], scale: 0.95, radius: 1.35 },
+  { room: 'bake-hugs', wide: [0.2, 0.48, 14.5], tall: [-0.56, 0.64, 18.5], scale: 1, radius: 1.3 },
+  { room: 'amber', wide: [0.77, 0.48, 16], tall: [0.6, 0.64, 18.5], scale: 0.95, radius: 1.35 },
+  { room: 'commit-criminals', wide: [0.5, 0.55, 14.5], tall: [0.02, 0.68, 19], scale: 0.64, radius: 1.5 },
   { room: 'creatorops', wide: [0.6, 0, 13.5], tall: [0.14, 0.37, 19], scale: 0.82, radius: 1.4 },
   { room: 'about', wide: [0.74, -0.5, 14], tall: [0.72, 0.28, 20], scale: 0.78, radius: 1.15 },
   { room: 'skills', wide: [0.3, -0.56, 15], tall: [-0.62, 0.3, 20], scale: 0.72, radius: 1.1 },
@@ -242,6 +243,7 @@ function HeroCrowd({ kit, matte, glossy }: { kit: Kit; matte: DissolveMaterial; 
   const shape: Partial<Record<RoomId, ReactNode>> = {
     'bake-hugs': <mesh geometry={kit.cookie} material={matte} castShadow />,
     amber: <mesh geometry={kit.molecule} material={glossy} castShadow />,
+    'commit-criminals': <mesh geometry={kit.marker} material={matte} castShadow />,
     creatorops: (
       <>
         <mesh geometry={kit.ledger} material={matte} castShadow />
@@ -295,6 +297,7 @@ export function RoomObjects({ kit, onOpenProject }: RoomObjectsProps) {
       cookie: make(0.72),
       ledger: make(0.45),
       molecule: make(0.16),
+      marker: make(0.55),
       brackets: make(0.32),
     };
   }, []);
@@ -337,6 +340,10 @@ export function RoomObjects({ kit, onOpenProject }: RoomObjectsProps) {
 
       <RoomObject room="amber" home={anchor('amber')} radius={1.5} scale={1.08} idleTurn={0.4} bob={0.07} materials={[materials.molecule]} onTap={open('amber')}>
         <mesh geometry={kit.molecule} material={materials.molecule} receiveShadow />
+      </RoomObject>
+
+      <RoomObject room="commit-criminals" home={anchor('commit-criminals')} radius={1.6} scale={0.92} bob={0.07} materials={[materials.marker]} onTap={open('commit-criminals')}>
+        <mesh geometry={kit.marker} material={materials.marker} receiveShadow />
       </RoomObject>
 
       <RoomObject room="skills" home={anchor('skills')} radius={1.6} scale={1} bob={0.07} materials={[materials.brackets]} onTap={() => throwable.throw('skills', 0.8)}>

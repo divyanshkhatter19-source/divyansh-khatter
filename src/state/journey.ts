@@ -6,6 +6,7 @@ export const rooms: readonly RoomId[] = [
   'bake-hugs',
   'creatorops',
   'amber',
+  'commit-criminals',
   'skills',
   'divora',
   'hackathons',

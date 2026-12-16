@@ -1,5 +1,6 @@
 import { Color, Vector3 } from 'three';
 import { clamp, lerp } from '../motion';
+import { roomIndex } from '../state/journey';
 import { at } from './at';
 
 /** Light for one room. The scroll is a single day, from sunrise to night. */
@@ -27,6 +28,7 @@ const hours: Hour[] = [
   { top: '#f7a6b8', horizon: '#ffd9d3', sun: '#fff0d2', sunPower: 2.6, sky: '#ffe0e2', bounce: '#f0a5b2', ambient: 1.9, azimuth: 116, elevation: 38, disc: [10, 60] },
   { top: '#a9dcc0', horizon: '#eaf6dc', sun: '#fff8e0', sunPower: 2.7, sky: '#e6f6e4', bounce: '#a8d0a2', ambient: 1.9, azimuth: 108, elevation: 47, disc: [0, 70] },
   { top: '#7fcbdc', horizon: '#d8f1f0', sun: '#fffbea', sunPower: 2.7, sky: '#dff4f7', bounce: '#8fc9d2', ambient: 1.9, azimuth: 110, elevation: 50, disc: [0, 70] },
+  { top: '#b7a9ea', horizon: '#eee8fb', sun: '#fffaf0', sunPower: 2.7, sky: '#ece6fb', bounce: '#b3a4de', ambient: 1.9, azimuth: 112, elevation: 47, disc: [-5, 66] },
   { top: '#ffc45c', horizon: '#fff0c4', sun: '#fff3cf', sunPower: 2.7, sky: '#fff0cc', bounce: '#f3bd62', ambient: 1.8, azimuth: 114, elevation: 42, disc: [-10, 60] },
   { top: '#ffb169', horizon: '#ffe6b8', sun: '#ffe9bd', sunPower: 2.7, sky: '#ffe6c0', bounce: '#f2ae66', ambient: 1.8, azimuth: 118, elevation: 34, disc: [-16, 40] },
   { top: '#ff9f68', horizon: '#ffdc9c', sun: '#ffd48a', sunPower: 3.0, sky: '#ffdcb6', bounce: '#f09a62', ambient: 1.7, azimuth: 112, elevation: 30, disc: [-27, 13] },
@@ -54,7 +56,7 @@ const parsed: Parsed[] = hours.map((h) => ({
 }));
 
 const DEG = Math.PI / 180;
-const SUNDIAL_ROOM = 6;
+const SUNDIAL_ROOM = roomIndex('hackathons');
 /** Degrees the sun travels while the hackathon section scrolls past. */
 const SUNDIAL_SWEEP = 96;
 

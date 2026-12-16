@@ -14,12 +14,19 @@ import {
   SRGBColorSpace,
 } from 'three';
 import { Curtain } from './Curtain';
+import { roomIndex } from '../state/journey';
 import { now } from './daylight';
-import { gateZ, places } from './path';
+import { COURTS, gateZ, places } from './path';
 import type { Kit } from './kit';
 import { gates } from './palace/courts';
 import { shown } from './Rig';
 import { at } from './at';
+
+/** Rooms after the project courts. */
+const DIVORA = roomIndex('divora');
+const SUNDIAL = roomIndex('hackathons');
+const LIBRARY = roomIndex('about');
+const TERRACE = roomIndex('contact');
 
 /** Turns the foot of the stair toward the visitor, so both curved scales show like wings. */
 const SUNDIAL_TURN = 0.8;
@@ -177,10 +184,10 @@ export function Palace({ kit }: { kit: Kit }) {
         <Facade kit={kit} />
       </Between>
       {gates.map((paint, i) => {
-        // Gate i opens into room i + 1. The fifth leads to the sundial, the sixth to the library.
-        const room = i < 4 ? i + 1 : i + 2;
+        // Each court has a gate. The Divora ring shares the last court, so the two gates after it are one room further on.
+        const room = i < COURTS ? i + 1 : i + 2;
         return (
-          <Between key={paint.wall} from={i === 4 ? 3.04 : room - 2.4} to={room - 0.02}>
+          <Between key={paint.wall} from={i === COURTS ? SUNDIAL - 2.96 : room - 2.4} to={room - 0.02}>
             <group position={[0, 0, at(gateZ, i)]}>
               <Stone geometry={at(kit.gates, i)} />
             </group>
@@ -189,13 +196,13 @@ export function Palace({ kit }: { kit: Kit }) {
         );
       })}
       {kit.courts.map((geometry, i) => (
-        <Between key={i} from={i + 0.04} to={i === 3 ? 5.7 : i + 1.7}>
+        <Between key={i} from={i + 0.04} to={i === COURTS - 1 ? DIVORA + 0.7 : i + 1.7}>
           <group position={[0, 0, at(gateZ, i)]}>
             <Stone geometry={geometry} />
           </group>
         </Between>
       ))}
-      <Between from={5.04} to={6.9}>
+      <Between from={SUNDIAL - 0.96} to={SUNDIAL + 0.9}>
         <group position={places.sundial.toArray()} rotation={[0, SUNDIAL_TURN, 0]} scale={0.82}>
           <Stone geometry={kit.sundial} />
         </group>
@@ -208,10 +215,10 @@ export function Palace({ kit }: { kit: Kit }) {
           />
         ))}
       </Between>
-      <Between from={6.04} to={8}>
+      <Between from={LIBRARY - 0.96} to={TERRACE}>
         <Library kit={kit} />
       </Between>
-      <Between from={7.02} to={8}>
+      <Between from={TERRACE - 0.98} to={TERRACE}>
         <Terrace kit={kit} />
       </Between>
     </>

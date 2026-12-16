@@ -10,6 +10,7 @@ import {
   Quaternion,
   Shape,
   SphereGeometry,
+  TorusGeometry,
   TubeGeometry,
   Vector3,
 } from 'three';
@@ -228,6 +229,50 @@ export function buildLedger(): BufferGeometry {
     bar(0.2, 0.62, 1.62, 0.02, 0.22, '#4fa873'),
     bar(0.2, 0.95, 1.62, 0.9, 0.22, '#1f7a55'),
   ]);
+}
+
+/** Commit Criminals. A numbered evidence marker, with the cards that back it up or contradict it tied on by thread. */
+export function buildMarker(): BufferGeometry {
+  const width = 1.3;
+  const height = 1.5;
+  const lean = 0.26;
+  const foot = -height / 2;
+  const ink = '#1f2a30';
+
+  /** Puts a part on the front or back face of the folded marker. */
+  const onFace = (g: BufferGeometry, side: 1 | -1) =>
+    g.rotateX(-side * lean).translate(0, 0, side * (height / 2) * Math.sin(lean));
+  const one = roundedStroke([[-0.22, 0.24], [0.04, 0.42], [0.04, -0.42]], 0.17);
+  const parts = [
+    tint(onFace(new BoxGeometry(width, height, 0.07), 1), '#ffc81f'),
+    tint(onFace(new BoxGeometry(width, height, 0.07), -1), '#d99a12'),
+    tint(onFace(new ExtrudeGeometry(one, { depth: 0.05, bevelEnabled: false }).translate(0, 0, 0.03), 1), ink),
+    tint(new TorusGeometry(1.06, 0.055, 8, 60).rotateX(Math.PI / 2).translate(0, foot, 0), '#1f8a5b'),
+  ];
+
+  const cards = [
+    { x: -1.24, y: -0.05, z: -0.75, turn: 0.35, roll: 0.12, against: false },
+    { x: 1.24, y: 0.05, z: -0.8, turn: -0.35, roll: -0.1, against: false },
+    { x: -1.3, y: -0.42, z: 0.8, turn: 0.3, roll: -0.08, against: false },
+    { x: 1.34, y: -0.42, z: 0.75, turn: -0.3, roll: 0.1, against: true },
+  ];
+  for (const c of cards) {
+    const place = (g: BufferGeometry) => g.rotateX(-0.5).rotateY(c.turn).rotateZ(c.roll).translate(c.x, c.y, c.z);
+    const bar = (w: number, h: number, x: number, y: number, color: string) =>
+      parts.push(tint(place(new BoxGeometry(w, h, 0.05).translate(x, y, 0.012)), color));
+    parts.push(tint(place(new BoxGeometry(0.86, 0.6, 0.045)), c.against ? '#ffd3cb' : '#fffdf8'));
+    bar(0.86, 0.12, 0, 0.24, c.against ? '#cf3a2c' : '#8fa1a8');
+    bar(0.6, 0.05, -0.06, 0.06, c.against ? '#cf3a2c' : '#b9c5c9');
+    bar(0.44, 0.05, -0.14, -0.08, c.against ? '#cf3a2c' : '#b9c5c9');
+
+    const from = new Vector3(Math.sign(c.x) * width * 0.4, height * 0.36, 0);
+    const to = new Vector3(c.x, c.y + 0.26, c.z - 0.06);
+    const middle = from.clone().lerp(to, 0.5).add(new Vector3(0, 0.26, 0));
+    const thread = new CatmullRomCurve3([from, middle, to]);
+    parts.push(tint(new TubeGeometry(thread, 24, 0.022, 6), c.against ? '#cf3a2c' : ink));
+  }
+  // Tipped toward the visitor, the way you look down at a table.
+  return merge(parts).rotateX(0.42);
 }
 
 export const BOOK = { width: 1.5, height: 2.1, thickness: 0.3 };

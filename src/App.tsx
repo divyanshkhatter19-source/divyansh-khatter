@@ -66,7 +66,7 @@ export function App() {
         <section aria-labelledby="work-heading">
           <div className="flight flight--work">
             <h2 id="work-heading" className="flight__title" data-reveal="lines">
-              Three projects. Each one has its own gate.
+              Four projects. Each one has its own gate.
             </h2>
           </div>
           {projects.map((p, i) => (

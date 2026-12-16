@@ -1,7 +1,6 @@
 import { about } from '../content';
 import { throwable } from '../state/stage';
 import { Button } from '../ui/Button';
-import { ScreenLink } from '../ui/ScreenLink';
 import { Still } from '../ui/Still';
 
 export function About() {
@@ -37,7 +36,25 @@ export function About() {
           <p className="library__body" data-reveal="lines">
             {library.body}
           </p>
-          <ScreenLink href={library.url} screen={library.screen} />
+          <a
+            className="screens library__screen"
+            href={library.url}
+            target="_blank"
+            rel="noopener"
+            data-cursor="Visit"
+          >
+            <span className="screens__frame" data-reveal="arch">
+              <img
+                src={library.screen.src}
+                alt={library.screen.alt}
+                width={library.screen.width}
+                height={library.screen.height}
+                loading="lazy"
+                decoding="async"
+              />
+            </span>
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
           <div className="actions" data-reveal="items">
             <Button href={library.url}>Visit my library</Button>
           </div>

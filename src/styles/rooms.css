@@ -74,6 +74,10 @@ main {
   --tint: var(--tint-amber);
 }
 
+.room--commit-criminals {
+  --tint: var(--tint-commit-criminals);
+}
+
 .room--skills {
   --tint: var(--tint-skills);
 }
@@ -328,18 +332,6 @@ main {
   font-size: var(--step-1);
   line-height: 1.15;
   margin-block: 0.15rem 0.3rem;
-}
-
-.events__built {
-  margin-top: 1rem;
-}
-
-.events__built .screens {
-  margin-top: 1.5rem;
-}
-
-.events__built .actions {
-  margin-block: 1.5rem 1rem;
 }
 
 .events__item--more {

@@ -14,6 +14,7 @@ export const gates: GatePaint[] = [
   { wall: '#f2a0b2', bands: ['#fff4ee', '#c92f66', '#ffd9de', '#e4577f'] },
   { wall: '#9fd0a0', bands: ['#fff8ea', '#1f7a55', '#d8efd0', '#4fa873'] },
   { wall: '#86cad8', bands: ['#fff8ee', '#0b5a78', '#cdeef0', '#1f8fae'] },
+  { wall: '#b9a8e4', bands: ['#fffaf0', '#57409c', '#e6defb', '#8068c4'] },
   { wall: '#fdc463', bands: ['#fff6e2', '#d9561e', '#ffe6a8', '#f08c22'] },
   { wall: '#ffb273', bands: ['#fff2e0', '#b93a4e', '#ffd9b0', '#e06a4a'] },
   { wall: '#e79ab4', bands: ['#fff4ee', '#8d2f63', '#ffd9de', '#c9527f'] },
@@ -238,7 +239,7 @@ export function buildLibrary(length: number): BufferGeometry {
     }
     m.box(1, 0.24, length, trim, x, 7.6, -length / 2);
   }
-  addPlinth(m, at(gates, 5), 1.8, -12);
+  addPlinth(m, at(gates, gates.length - 1), 1.8, -12);
 
   // The far wall frames the evening sky, with a shelf on each side of the way out.
   m.add(

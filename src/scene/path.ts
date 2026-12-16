@@ -5,7 +5,11 @@ import { at } from './at';
 
 /** Distance between gates. Project courts sit one behind the other along -Z. */
 export const COURT = 28;
-
+/** One court for each project, and one for the skills. The last also holds the Divora ring. */
+export const COURTS = 5;
+const LAST_COURT = -COURT * (COURTS - 1);
+/** The gate that leads out of the courts. */
+const WAY_OUT = -COURT * COURTS;
 
 interface Stop {
   /** What the camera looks at, and where the room's object lives. */
@@ -35,11 +39,11 @@ const court = (n: number): Stop => ({
   via: through(-COURT * n),
 });
 
-const SUNDIAL_Z = -COURT * 4 - 26;
+const SUNDIAL_Z = WAY_OUT - 26;
 const LIBRARY_Z = SUNDIAL_Z - 40;
 
-/** The five painted gates, then the library door. */
-export const gateZ = [0, -COURT, -COURT * 2, -COURT * 3, -COURT * 4, LIBRARY_Z];
+/** A painted gate for each court, the way out, then the library door. */
+export const gateZ = [...Array.from({ length: COURTS }, (_, n) => -COURT * n), WAY_OUT, LIBRARY_Z];
 
 export const places = { sundial: v(5, 0, SUNDIAL_Z), library: v(0, 0, LIBRARY_Z), terrace: v(0, 0, LIBRARY_Z - 34) };
 
@@ -51,13 +55,10 @@ export const stops: Stop[] = [
     frame: { wide: [0.42, -0.3], tall: [0, 0.34] },
     tallZoom: 1.3,
   },
-  court(0),
-  court(1),
-  court(2),
-  court(3),
+  ...Array.from({ length: COURTS }, (_, n) => court(n)),
   {
-    anchor: v(0.5, 3.1, -COURT * 3 - 22),
-    camera: v(-2.6, 2.3, -COURT * 3 - 12.4),
+    anchor: v(0.5, 3.1, LAST_COURT - 22),
+    camera: v(-2.6, 2.3, LAST_COURT - 12.4),
     frame: { wide: [0.42, 0.05], tall: [0, 0.4] },
     tallZoom: 1.15,
   },
@@ -66,7 +67,7 @@ export const stops: Stop[] = [
     camera: v(-6.5, 5.4, SUNDIAL_Z + 23),
     frame: { wide: [0.4, 0], tall: [0, 0.36] },
     tallZoom: 1.35,
-    via: through(-COURT * 4),
+    via: through(WAY_OUT),
   },
   {
     anchor: v(1.8, 2.3, LIBRARY_Z - 12),

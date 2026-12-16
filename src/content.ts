@@ -8,30 +8,30 @@ export type RoomId =
   | 'bake-hugs'
   | 'creatorops'
   | 'amber'
+  | 'commit-criminals'
   | 'skills'
   | 'divora'
   | 'hackathons'
   | 'about'
   | 'contact';
 
-export interface Picture {
+export interface Screen {
   src: string;
   alt: string;
   width: number;
   height: number;
-}
-
-export interface Screen extends Picture {
   kind: 'desktop' | 'phone';
 }
 
 export interface Project {
-  id: Extract<RoomId, 'bake-hugs' | 'creatorops' | 'amber'>;
+  id: Extract<RoomId, 'bake-hugs' | 'creatorops' | 'amber' | 'commit-criminals'>;
   name: string;
   kind: string;
   problem: string;
   built: string[];
   role: string;
+  /** Team projects say what we built, not what I built. */
+  byTeam?: boolean;
   stack: string[];
   liveUrl: string;
   /** Shown next to the live link when the visitor should know something before clicking. */
@@ -47,8 +47,6 @@ export interface HackathonEntry {
   date: string;
   dateLabel: string;
   detail: string;
-  /** Something from the event that visitors can open and use. */
-  built?: { name: string; text: string; url: string; screen: Picture };
 }
 
 export interface SkillGroup {
@@ -59,7 +57,7 @@ export interface SkillGroup {
 export const site = {
   title: 'Divyansh Khatter, web developer and designer',
   description:
-    'Divyansh Khatter designs and builds websites and web apps. He founded a small company, Divora, and studies CS & AI. See three live projects inside a 3D palace.',
+    'Divyansh Khatter designs and builds websites and web apps. He founded a small company, Divora, and studies CS & AI. See four live projects inside a 3D palace.',
   url: 'https://divyansh-khatter.vercel.app',
 } as const;
 
@@ -214,6 +212,49 @@ export const projects: Project[] = [
       },
     ],
   },
+  {
+    id: 'commit-criminals',
+    name: 'Commit Criminals',
+    kind: 'A tool that checks GitHub issues and pull requests against the code they are about.',
+    problem:
+      'A bug report can point to a file that does not exist, or to line 9999 of a file with 619 lines. Someone has to check all of that before they can fix anything.',
+    built: [
+      'A checker that splits a report into separate claims',
+      'A search for each claim in the code, tests, docs and commit history',
+      'A verdict and a confidence score for every claim, with the evidence behind it',
+      'A 3D table of the claims and their evidence',
+    ],
+    role: 'I built it in a team of four at Hacktoberfest Hack Day Sonipat. After the event, I redesigned the interface and put it live.',
+    byTeam: true,
+    stack: ['Python', 'FastAPI', 'JavaScript', 'three.js'],
+    liveUrl: 'https://commit-criminals.vercel.app/',
+    liveNote: 'It has sample reports, so you can try it in one click.',
+    object: { label: 'marker', description: 'A yellow evidence marker with the number 1, and four cards tied to it by thread.' },
+    screens: [
+      {
+        src: '/work/commit-criminals-desktop.webp',
+        alt: 'Commit Criminals home page: the headline “Check the report before you chase the bug” beside a 3D table of numbered claims',
+        width: 1440,
+        height: 900,
+        kind: 'desktop',
+      },
+      {
+        src: '/work/commit-criminals-result.webp',
+        alt: 'Commit Criminals result: the repository contradicts parts of a report, with the evidence listed under each claim',
+        width: 1440,
+        height: 900,
+        kind: 'desktop',
+      },
+      {
+        src: '/work/commit-criminals-phone.webp',
+        alt: 'Commit Criminals result on a phone',
+        width: 585,
+        height: 1266,
+        kind: 'phone',
+      },
+    ],
+    screensNote: 'These screens show the sample report that comes with the tool.',
+  },
 ];
 
 export const skills: { strongest: SkillGroup; also: SkillGroup; note: string } = {
@@ -221,8 +262,8 @@ export const skills: { strongest: SkillGroup; also: SkillGroup; note: string } =
     name: 'Strongest',
     skills: [
       { name: 'Front-end design', proof: 'Every screen on this site' },
-      { name: 'React', proof: 'All three projects' },
-      { name: 'TypeScript', proof: 'All three projects' },
+      { name: 'React', proof: 'Bake Hugs, CreatorOps, AmBEr' },
+      { name: 'TypeScript', proof: 'Bake Hugs, CreatorOps, AmBEr' },
       { name: 'three.js / React Three Fiber', proof: 'Bake Hugs, AmBEr, this palace' },
       { name: 'WebGL', proof: 'The shaders you are scrolling through' },
       { name: 'GSAP', proof: 'Bake Hugs, AmBEr, this site' },
@@ -257,17 +298,6 @@ export const hackathons = {
       date: '2026-10-31',
       dateLabel: '31 October 2026',
       detail: 'In person, with Rishihood University.',
-      built: {
-        name: 'Commit Criminals',
-        text: 'My team of four built Commit Criminals. Paste a link to a GitHub issue or pull request, and it checks each claim against the repository’s code, tests, docs and commit history. After the event, I redesigned the interface and put it live.',
-        url: 'https://commit-criminals.vercel.app/',
-        screen: {
-          src: '/work/commit-criminals.webp',
-          alt: 'Commit Criminals: the headline “Check the report before you chase the bug” beside a 3D table of numbered claims and their evidence',
-          width: 1440,
-          height: 840,
-        },
-      },
     },
     {
       name: 'Game On Night: Imagine the Impossible',
