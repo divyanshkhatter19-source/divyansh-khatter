@@ -11,7 +11,9 @@ export function Hero() {
           <span data-pigment>{person.firstName}</span> <span data-pigment>{person.lastName}</span>
         </h1>
         <p className="hero__pitch">{person.pitch}</p>
-        <p className="hero__intro">{person.intro}</p>
+        <p className="hero__intro">
+          {person.intro} <span data-needs-stage>{person.hint}</span>
+        </p>
         <div className="actions">
           <Button href="#bake-hugs">See projects</Button>
           <Button variant="line" href={person.github}>

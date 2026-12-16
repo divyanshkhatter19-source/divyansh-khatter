@@ -195,6 +195,7 @@ main {
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: -0.015em;
+  text-wrap: balance;
 }
 
 .hero__intro {

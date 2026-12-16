@@ -54,16 +54,18 @@ export interface SkillGroup {
 export const site = {
   title: 'Divyansh Khatter, web developer and designer',
   description:
-    'Divyansh Khatter designs and builds websites and web apps. He founded a small company, Divora, and studies CS & AI. See three live projects, then throw one.',
+    'Divyansh Khatter designs and builds websites and web apps. He founded a small company, Divora, and studies CS & AI. See three live projects inside a 3D palace.',
   url: 'https://divyansh-khatter.vercel.app',
 } as const;
 
 export const person = {
   firstName: 'Divyansh',
   lastName: 'Khatter',
-  pitch: 'I build websites you can pick up and throw.',
+  pitch: 'I build websites that stay open in your mind.',
   intro:
     'First-year B.Tech CS & AI student at Newton School of Technology, Delhi NCR. I’m from Jaipur. I design the screen, write the code behind it and put it live.',
+  /** Only shown with the 3D, where the objects respond. */
+  hint: 'Drag any 3D object.',
   email: 'divyanshkhatter19@gmail.com',
   github: 'https://github.com/divyanshkhatter19-source',
   phone: { label: '+91 99825 44221', url: 'tel:+919982544221' },
