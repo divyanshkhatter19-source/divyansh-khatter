@@ -1,0 +1,52 @@
+@font-face {
+  font-family: 'Anek Latin';
+  src: url('/fonts/anek-latin.woff2') format('woff2');
+  font-weight: 100 800;
+  font-stretch: 75% 125%;
+  font-display: swap;
+}
+
+/* Metrics matched to Anek Latin, so the swap does not move the page. */
+@font-face {
+  font-family: 'Anek Fallback';
+  src: local('Arial');
+  size-adjust: 97%;
+  ascent-override: 96%;
+  descent-override: 40%;
+}
+
+:root {
+  --jamun: #2b0b33;
+  --jamun-soft: #57305f;
+  --gulabi: #f6b4c0;
+  --chalk: #fff4ee;
+  --haldi: #ffc23d;
+  --mor: #0b5a78;
+  --raat: #1b0930;
+
+  --tint-intro: #fbcdc6;
+  --tint-bake-hugs: #f8c0c8;
+  --tint-creatorops: #c9e6c6;
+  --tint-amber: #b3e0e6;
+  --tint-skills: #ffd885;
+  --tint-divora: #ffcf95;
+  --tint-hackathons: #ffc488;
+  --tint-about: #f2b2c6;
+  --tint-contact: var(--raat);
+
+  --ink: var(--jamun);
+  --ink-soft: var(--jamun-soft);
+
+  --gutter: clamp(1.25rem, 5vw, 6rem);
+  --measure: min(35rem, 46vw);
+
+  --step-0: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --step-1: clamp(1.25rem, 1.12rem + 0.6vw, 1.625rem);
+  --step-2: clamp(1.5rem, 1.25rem + 1.1vw, 2.125rem);
+  --step-3: clamp(2.5rem, 1.7rem + 3.4vw, 5rem);
+}
+
+[data-time='night'] {
+  --ink: var(--chalk);
+  --ink-soft: #d9c3dd;
+}

@@ -1,0 +1,137 @@
+import { CatmullRomCurve3, Vector3 } from 'three';
+import { clamp, lerp, smooth } from '../motion';
+import { rooms } from '../state/journey';
+import { at } from './at';
+
+/** Distance between gates. Project courts sit one behind the other along -Z. */
+export const COURT = 28;
+
+
+interface Stop {
+  /** What the camera looks at, and where the room's object lives. */
+  anchor: Vector3;
+  camera: Vector3;
+  /** Where the anchor lands on screen: -1 to 1, x right, y up. Landscape, then portrait. */
+  frame: { wide: [number, number]; tall: [number, number] };
+  /** Pulls the camera back on portrait screens so the object still fits. */
+  tallZoom: number;
+  /** Points the camera passes on the way here from the previous stop. */
+  via?: { camera: Vector3; look: Vector3 }[];
+}
+
+const v = (x: number, y: number, z: number) => new Vector3(x, y, z);
+
+/** Through the middle of a gate, looking ahead. */
+const through = (z: number): NonNullable<Stop['via']> => [
+  { camera: v(0.2, 2.7, z + 5), look: v(0, 3, z - 12) },
+  { camera: v(0, 2.6, z - 3), look: v(0.6, 2.7, z - 17) },
+];
+
+const court = (n: number): Stop => ({
+  anchor: v(1.6, 2.35, -COURT * n - 16),
+  camera: v(-0.4, 2.7, -COURT * n - 6.2),
+  frame: { wide: [0.42, 0.02], tall: [0, 0.44] },
+  tallZoom: 1.2,
+  via: through(-COURT * n),
+});
+
+const SUNDIAL_Z = -COURT * 4 - 26;
+const LIBRARY_Z = SUNDIAL_Z - 40;
+
+/** The five painted gates, then the library door. */
+export const gateZ = [0, -COURT, -COURT * 2, -COURT * 3, -COURT * 4, LIBRARY_Z];
+
+export const places = { sundial: v(5, 0, SUNDIAL_Z), library: v(0, 0, LIBRARY_Z), terrace: v(0, 0, LIBRARY_Z - 34) };
+
+/** One stop per room, in scroll order. */
+export const stops: Stop[] = [
+  {
+    anchor: v(0, 4.2, 0),
+    camera: v(-3.4, 2.1, 34),
+    frame: { wide: [0.42, -0.3], tall: [0, 0.34] },
+    tallZoom: 1.3,
+  },
+  court(0),
+  court(1),
+  court(2),
+  court(3),
+  {
+    anchor: v(0.5, 3.1, -COURT * 3 - 22),
+    camera: v(-2.6, 2.3, -COURT * 3 - 12.4),
+    frame: { wide: [0.42, 0.05], tall: [0, 0.4] },
+    tallZoom: 1.15,
+  },
+  {
+    anchor: v(5, 4.6, SUNDIAL_Z),
+    camera: v(-6.5, 5.4, SUNDIAL_Z + 23),
+    frame: { wide: [0.4, 0], tall: [0, 0.36] },
+    tallZoom: 1.35,
+    via: through(-COURT * 4),
+  },
+  {
+    anchor: v(1.8, 2.3, LIBRARY_Z - 12),
+    camera: v(-0.6, 2.75, LIBRARY_Z - 4.2),
+    frame: { wide: [0.44, 0], tall: [0, 0.44] },
+    tallZoom: 1.2,
+    via: [{ camera: v(-6, 3.4, SUNDIAL_Z - 12), look: v(0, 3, LIBRARY_Z) }, ...through(LIBRARY_Z)],
+  },
+  {
+    anchor: v(0, 8.5, LIBRARY_Z - 80),
+    camera: v(0, 4.6, LIBRARY_Z - 31),
+    frame: { wide: [0.1, -0.1], tall: [0, 0.1] },
+    tallZoom: 1,
+    via: [{ camera: v(0, 2.8, LIBRARY_Z - 20), look: v(0, 3.4, LIBRARY_Z - 40) }],
+  },
+];
+
+if (stops.length !== rooms.length) throw new Error('Every room needs a camera stop');
+
+const cameraPoints: Vector3[] = [];
+const lookPoints: Vector3[] = [];
+/** Index on the curve where each stop sits. */
+const stopAt: number[] = [];
+
+for (const stop of stops) {
+  for (const p of stop.via ?? []) {
+    cameraPoints.push(p.camera);
+    lookPoints.push(p.look);
+  }
+  stopAt.push(cameraPoints.length);
+  cameraPoints.push(stop.camera);
+  lookPoints.push(stop.anchor);
+}
+
+const cameraCurve = new CatmullRomCurve3(cameraPoints, false, 'centripetal');
+const lookCurve = new CatmullRomCurve3(lookPoints, false, 'centripetal');
+
+export interface Pose {
+  camera: Vector3;
+  look: Vector3;
+  frame: [number, number];
+  zoom: number;
+}
+
+/** Camera pose for a journey position. Whole numbers are rooms, fractions are flights. */
+export function poseAt(position: number, portrait: number, out: Pose): Pose {
+  const p = clamp(position, 0, stops.length - 1);
+  const i = Math.min(Math.floor(p), stops.length - 2);
+  const from = at(stops, i);
+  const to = at(stops, i + 1);
+  const raw = p - i;
+  // Half linear, half eased: the flight follows the finger but still lands softly.
+  const t = lerp(raw, smooth(raw), 0.6);
+  const u = lerp(at(stopAt, i), at(stopAt, i + 1), t) / (cameraPoints.length - 1);
+
+  cameraCurve.getPoint(u, out.camera);
+  lookCurve.getPoint(u, out.look);
+
+  // Objects sit beside the text while you read, and gates are centred while you fly.
+  const centred = Math.sin(Math.PI * raw) ** 2;
+  for (const axis of [0, 1] as const) {
+    const a = lerp(from.frame.wide[axis], from.frame.tall[axis], portrait);
+    const b = lerp(to.frame.wide[axis], to.frame.tall[axis], portrait);
+    out.frame[axis] = lerp(a, b, t) * (1 - centred);
+  }
+  out.zoom = lerp(1, lerp(from.tallZoom, to.tallZoom, t), portrait * (1 - centred));
+  return out;
+}

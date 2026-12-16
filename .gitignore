@@ -1,0 +1,13 @@
+node_modules
+dist
+.ssr
+.vercel
+.DS_Store
+.env*
+
+# Originals and notes kept on my machine
+.claude
+creatorops-screenshots
+docs
+hackathons
+divyansh-white-background.png

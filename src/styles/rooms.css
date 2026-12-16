@@ -1,0 +1,538 @@
+/* Rooms are the page's sections. Behind them sits either the 3D palace or a flat tint. */
+
+.world {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  clip-path: circle(0% at 74% 58%);
+  transition: clip-path var(--t-scene) var(--ease-travel);
+}
+
+[data-stage='live'] .world {
+  clip-path: circle(150% at 74% 58%);
+}
+
+/* A sideways drag throws an object. An up or down drag still scrolls the page. */
+.world canvas {
+  touch-action: pan-y !important;
+}
+
+/* Empty space belongs to the 3D scene. Only words and controls catch the pointer. */
+main {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.room__text,
+.still,
+.footer,
+.flight__title,
+.hero__name span,
+.hero__pitch,
+.hero__intro,
+.hero .btn {
+  pointer-events: auto;
+}
+
+.hero__pitch {
+  width: fit-content;
+}
+
+.room {
+  --room-ink: var(--jamun);
+  --room-ink-soft: var(--jamun-soft);
+  --ink: var(--room-ink);
+  --ink-soft: var(--room-ink-soft);
+  position: relative;
+  min-height: 100svh;
+  padding: 18svh var(--gutter);
+  display: grid;
+  grid-template-columns: minmax(0, var(--measure)) 1fr;
+  align-content: center;
+  align-items: start;
+  column-gap: 4rem;
+  color: var(--ink);
+  background: var(--tint, transparent);
+}
+
+.room--intro {
+  --tint: transparent;
+  padding-block: 7rem 5rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.room--bake-hugs {
+  --tint: var(--tint-bake-hugs);
+}
+
+.room--creatorops {
+  --tint: var(--tint-creatorops);
+}
+
+.room--amber {
+  --tint: var(--tint-amber);
+}
+
+.room--skills {
+  --tint: var(--tint-skills);
+}
+
+.room--divora {
+  --tint: var(--tint-divora);
+}
+
+.room--hackathons {
+  --tint: var(--tint-hackathons);
+}
+
+.room--about {
+  --tint: var(--tint-about);
+}
+
+.room--contact {
+  --tint: var(--tint-contact);
+  --room-ink: var(--chalk);
+  --room-ink-soft: #d9c3dd;
+  padding-bottom: 2rem;
+  align-content: space-between;
+  row-gap: 14svh;
+}
+
+/* Without the 3D there is nothing to fly through, so the rooms stack edge to edge. */
+.flight {
+  height: 0;
+}
+
+.flight--work {
+  height: auto;
+  padding-block: 6rem;
+  display: grid;
+  place-items: center start;
+  padding-inline: var(--gutter);
+}
+
+.flight__title {
+  font-size: var(--step-3);
+  font-stretch: 112%;
+  letter-spacing: -0.03em;
+  max-width: 13ch;
+}
+
+[data-stage='live'] .room {
+  background: none;
+}
+
+/* Arriving here quickly means white words over a sky that is still turning dark. */
+[data-stage='live'] .room--contact {
+  position: relative;
+  isolation: isolate;
+}
+
+[data-stage='live'] .room--contact::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to right, color-mix(in srgb, var(--raat) 40%, transparent) 42%, transparent 72%);
+  mask-image: linear-gradient(transparent, #000 40svh);
+}
+
+/* Set before the first paint, so the page does not change height when the 3D arrives. */
+:is([data-stage='loading'], [data-stage='live']) .flight {
+  height: 110svh;
+}
+
+.room__title {
+  font-size: var(--step-3);
+  font-stretch: 116%;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+}
+
+.room__lede {
+  margin-top: 1.25rem;
+  font-size: var(--step-1);
+  line-height: 1.35;
+  font-weight: 500;
+}
+
+.room__note {
+  margin-top: 1rem;
+  color: var(--ink-soft);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+/* Hero */
+
+.hero {
+  align-self: center;
+  max-width: 62rem;
+}
+
+.hero__name {
+  font-size: clamp(3.6rem, 10.4vw, 11rem);
+  font-stretch: 122%;
+  line-height: 0.86;
+  letter-spacing: -0.05em;
+  margin-left: -0.04em;
+}
+
+.hero__name span {
+  display: block;
+  width: fit-content;
+}
+
+.hero__pitch {
+  margin-top: 2rem;
+  font-size: var(--step-2);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.hero__intro {
+  margin-top: 0.9rem;
+  max-width: 33rem;
+  font-size: var(--step-0);
+}
+
+/* Case studies */
+
+.facts {
+  margin-top: 3.5rem;
+  display: grid;
+  gap: 2rem;
+}
+
+.facts h4 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.facts ul {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.facts li {
+  padding-left: 1.35rem;
+  position: relative;
+}
+
+.facts li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.48em;
+  width: 0.6em;
+  height: 0.6em;
+  rotate: 45deg;
+  border-radius: 2px;
+  background: var(--ink);
+}
+
+/* Skills: the width axis does the talking. Wide is strong, narrow is light. */
+
+.skills__group {
+  margin-top: 2.5rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.skills {
+  margin-top: 0.75rem;
+}
+
+.skills--strongest li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 0 1.5rem;
+  padding-block: 0.55rem;
+  border-top: 2px solid color-mix(in srgb, var(--ink) 18%, transparent);
+}
+
+.skills--strongest .skills__name {
+  font-size: var(--step-2);
+  font-weight: 800;
+  font-stretch: 104%;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  transition: font-stretch var(--t-base) var(--ease-settle);
+}
+
+.skills--strongest li:hover .skills__name {
+  font-stretch: 125%;
+}
+
+.skills__proof {
+  color: var(--ink-soft);
+  text-align: right;
+}
+
+.skills--also {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.75rem;
+}
+
+.skills--also .skills__name {
+  font-size: var(--step-2);
+  font-weight: 400;
+  font-stretch: 78%;
+}
+
+/* Hackathons */
+
+.events {
+  margin-top: 3rem;
+  display: grid;
+}
+
+.events__item {
+  position: relative;
+  padding: 0 0 2rem 2.25rem;
+}
+
+.events__item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.3rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.events__item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: calc(0.5rem - 1px);
+  top: 1.6rem;
+  bottom: -0.1rem;
+  width: 2px;
+  background: var(--ink);
+}
+
+.events__item h3 {
+  font-size: var(--step-1);
+  line-height: 1.15;
+  margin-block: 0.15rem 0.3rem;
+}
+
+.events__item--more {
+  padding-bottom: 0;
+  font-size: var(--step-1);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.events__item--more::before {
+  background: none;
+  border: 2px solid var(--ink);
+}
+
+/* About */
+
+.about {
+  margin-top: 2.5rem;
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr);
+  gap: 2rem;
+  align-items: end;
+}
+
+.about__words {
+  display: grid;
+  gap: 1rem;
+}
+
+.portrait {
+  clip-path: url('#cusped-arch');
+  aspect-ratio: 62 / 84;
+  background: linear-gradient(var(--haldi), #ff9d6c);
+  display: grid;
+  align-items: end;
+}
+
+.portrait img {
+  width: 100%;
+  object-fit: cover;
+  object-position: bottom;
+}
+
+.library {
+  margin-top: 5rem;
+}
+
+.library__title {
+  font-size: var(--step-2);
+  font-stretch: 112%;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.library__body {
+  margin-top: 1rem;
+}
+
+/* Contact */
+
+.contact__lines {
+  display: grid;
+  justify-items: start;
+  gap: 0.5rem;
+  margin-top: 2rem;
+}
+
+.contact__lines a {
+  font-size: clamp(1.25rem, 0.75rem + 2.1vw, 2.375rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: var(--haldi);
+  transition: text-underline-offset var(--t-quick) var(--ease-respond);
+}
+
+.contact__lines a:hover {
+  text-underline-offset: 0.34em;
+}
+
+.footer {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem 3rem;
+  padding-top: 1.25rem;
+  font-size: 1rem;
+  color: var(--ink-soft);
+}
+
+.footer > p:first-child {
+  max-width: 34rem;
+}
+
+.footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1.5rem;
+}
+
+.footer__links a,
+.footer__links button {
+  padding: 0.25rem 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+/* Still pictures */
+
+.still {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+  justify-self: center;
+  width: min(100%, 30rem);
+  clip-path: url('#cusped-arch');
+}
+
+[data-stage='still'] .room--intro {
+  grid-template-columns: minmax(0, 1.5fr) 1fr;
+}
+
+[data-stage='still'] [data-needs-stage] {
+  display: none;
+}
+
+@media (max-width: 899px) {
+  :root {
+    --measure: 35rem;
+  }
+
+  [data-stage='live'] .room--contact::before {
+    background: color-mix(in srgb, var(--raat) 40%, transparent);
+  }
+
+  .room {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 12svh;
+  }
+
+  .room--intro {
+    padding-block: 5.5rem 2rem;
+    align-content: end;
+  }
+
+  .hero__name {
+    font-size: clamp(3.4rem, 17.4vw, 8.5rem);
+  }
+
+  .hero__pitch {
+    margin-top: 1.25rem;
+  }
+
+  .actions {
+    margin-top: 1.5rem;
+  }
+
+  /* On a phone the object keeps the top half of the screen and the words slide up over it. */
+  :is([data-stage='loading'], [data-stage='live']) .room:not(.room--intro, .room--contact) {
+    padding: 56svh 0 0;
+    min-height: 130svh;
+    align-content: stretch;
+  }
+
+  :is([data-stage='loading'], [data-stage='live']) .room:not(.room--intro, .room--contact) > .room__text {
+    padding: 2.25rem var(--gutter) 3rem;
+    border-radius: 2rem;
+    background: var(--tint);
+  }
+
+  .flight--work {
+    place-items: start;
+  }
+
+  .still {
+    grid-column: 1;
+    grid-row: auto;
+    margin-top: 2.5rem;
+    width: min(78%, 22rem);
+  }
+
+  [data-stage='still'] .room--intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .skills--strongest li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .skills__proof {
+    text-align: left;
+  }
+
+  .about {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .portrait {
+    width: min(62vw, 15rem);
+  }
+}

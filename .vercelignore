@@ -1,0 +1,10 @@
+node_modules
+.ssr
+docs
+creatorops-screenshots
+hackathons
+divyansh-white-background.png
+.claude
+.DS_Store
+dist
+.env*
