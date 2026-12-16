@@ -263,6 +263,7 @@ export const skills: { strongest: SkillGroup; also: SkillGroup; note: string } =
     skills: [
       { name: 'Front-end design', proof: 'Every screen on this site' },
       { name: 'React', proof: 'Bake Hugs, CreatorOps, AmBEr' },
+      { name: 'JavaScript', proof: 'Commit Criminals, The Reader Side' },
       { name: 'TypeScript', proof: 'Bake Hugs, CreatorOps, AmBEr' },
       { name: 'three.js / React Three Fiber', proof: 'Bake Hugs, AmBEr, this palace' },
       { name: 'WebGL', proof: 'The shaders you are scrolling through' },
