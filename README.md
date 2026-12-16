@@ -37,3 +37,13 @@ npm run dev
 | `src/shaders` | GLSL |
 | `src/sections` | The HTML sections |
 | `scripts/prerender.mjs` | Writes the HTML at build time |
+
+## License
+
+Copyright 2026 Divyansh Khatter. The code is licensed under the [Apache License 2.0](LICENSE).
+
+The license does not cover:
+
+- My photo, `public/divyansh.webp`.
+- The project screenshots in `public/work`.
+- The Anek Latin typeface by Ek Type, which has its own license, the [SIL Open Font License](public/fonts/OFL.txt).
