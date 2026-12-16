@@ -54,7 +54,7 @@ export interface SkillGroup {
 export const site = {
   title: 'Divyansh Khatter, web developer and designer',
   description:
-    'Divyansh Khatter designs and builds websites and web apps. He founded Divora Web Studio and studies CS & AI. See three live projects, then throw one.',
+    'Divyansh Khatter designs and builds websites and web apps. He founded a small company, Divora, and studies CS & AI. See three live projects, then throw one.',
   url: 'https://divyansh-khatter.vercel.app',
 } as const;
 
@@ -230,8 +230,8 @@ export const skills: { strongest: SkillGroup; also: SkillGroup; note: string } =
 };
 
 export const divora = {
-  heading: 'I also run a studio.',
-  body: 'I founded Divora Web Studio. We design and develop websites for businesses in India.',
+  heading: 'I also run a small company.',
+  body: 'I founded Divora. We design and develop websites for businesses in India.',
   url: 'https://divorawebstudio.in/',
 };
 
@@ -289,7 +289,7 @@ export const about = {
 
 export const contact = {
   heading: 'Let’s build something.',
-  body: 'I’m open to front-end, full-stack, UI/UX and product design roles. I also build websites for businesses through my studio, Divora. Tell me what you need.',
+  body: 'I’m open to front-end, full-stack, UI/UX and product design roles. I also build websites for businesses through my small company, Divora. Tell me what you need.',
 };
 
 export const colophon =
