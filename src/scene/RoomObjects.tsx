@@ -11,7 +11,8 @@ import {
 import { about, type RoomId } from '../content';
 import { scrollToRoom } from '../hooks/useScroll';
 import { clamp, lerp, spring } from '../motion';
-import { roomIndex } from '../state/journey';
+import { isPhone } from '../phone';
+import { journey, roomIndex } from '../state/journey';
 import { throwable } from '../state/stage';
 import type { Kit } from './kit';
 import { ledgerScreen } from './ledgerScreen';
@@ -122,6 +123,10 @@ function RoomObject({ room, materials, children, ...body }: RoomObjectProps) {
   );
 }
 
+const ABOUT = roomIndex('about');
+/** On a phone the words cover the book from here on. */
+const COVERED = 0.95;
+
 function Book({ kit, home }: { kit: Kit; home: Vector3 }) {
   const cloth = useMemo(() => dissolvable({ vertexColors: true, roughness: 0.75 }), []);
   const cover = useMemo(() => dissolvable({ map: drawCover(), roughness: 0.6 }), []);
@@ -131,10 +136,13 @@ function Book({ kit, home }: { kit: Kit; home: Vector3 }) {
   const hinge = useRef<Group>(null);
   const lid = useRef({ angle: 0, speed: 0, open: false });
   const toggle = useCallback(() => void (lid.current.open = !lid.current.open), []);
+  // The button says "Open the book". On a phone it is out of sight when pressed, so it always opens it.
+  const openOrToggle = useCallback(() => void (lid.current.open = isPhone() || !lid.current.open), []);
 
   useFrame((_, dt) => {
     const l = lid.current;
-    if (!isAt(roomIndex('about'))()) l.open = false;
+    const covered = isPhone() && (journey.within[ABOUT] ?? 0) > COVERED;
+    if (covered || !isAt(ABOUT)()) l.open = false;
     const { k, c } = spring.hinge;
     const step = Math.min(dt, 1 / 30);
     l.speed += (k * ((l.open ? 2.3 : 0) - l.angle) - c * l.speed) * step;
@@ -144,7 +152,7 @@ function Book({ kit, home }: { kit: Kit; home: Vector3 }) {
 
   const { width: w, height: h, thickness: t } = BOOK;
   return (
-    <RoomObject room="about" home={home} radius={1.15} scale={0.82} materials={[cloth, cover, board, paper, titlePage]} onTap={toggle} onThrown={toggle}>
+    <RoomObject room="about" home={home} radius={1.15} scale={0.82} materials={[cloth, cover, board, paper, titlePage]} onTap={toggle} onThrown={openOrToggle}>
       <group position={[0, -STACK_TOP * 0.62, 0]}>
         <mesh geometry={kit.stack} material={cloth} receiveShadow />
         {/* The favourite leans back on the pile, facing the reader. */}
@@ -205,11 +213,14 @@ function fitAboveName(y: number, depth: number, height: number): { y: number; de
 }
 
 const atIntro = () => shown.position < 0.12;
+/** A phone's screen is too narrow for the camera to pass beside these, so there they crumble first. */
+const crowdWhole = () => (isPhone() ? 1 - clamp((shown.position - 0.05) / 0.1) : 1);
 
 function HeroCrowd({ kit, matte, glossy }: { kit: Kit; matte: DissolveMaterial; glossy: DissolveMaterial }) {
   const { size } = useThree();
   const bodies = useRef<ThrowableBody[]>([]);
   const group = useRef<Group>(null);
+  const screen = useRef<MeshBasicMaterial>(null);
 
   const homes = useMemo(() => {
     const camera = new PerspectiveCamera(38, 1, 0.1, 300);
@@ -224,8 +235,16 @@ function HeroCrowd({ kit, matte, glossy }: { kit: Kit; matte: DissolveMaterial; 
   }, [size.width, size.height]);
 
   useFrame((_, dt) => {
-    if (group.current) group.current.visible = shown.position < 0.5;
-    if (shown.position > 0.5) return;
+    const whole = crowdWhole();
+    const visible = shown.position < 0.5 && whole > 0.01;
+    if (group.current) group.current.visible = visible;
+    if (!visible) return;
+    matte.userData.solid.value = whole;
+    glossy.userData.solid.value = whole;
+    if (screen.current) {
+      screen.current.transparent = whole < 1;
+      screen.current.opacity = clamp((whole - 0.5) / 0.5);
+    }
     const all = bodies.current;
     for (let i = 0; i < all.length; i++)
       for (let j = i + 1; j < all.length; j++) collide(at(all, i), at(all, j));
@@ -249,7 +268,7 @@ function HeroCrowd({ kit, matte, glossy }: { kit: Kit; matte: DissolveMaterial; 
         <mesh geometry={kit.ledger} material={matte} castShadow />
         <mesh position={[0, 0, LEDGER.depth / 2 + 0.01]}>
           <planeGeometry args={[LEDGER.width, LEDGER.height]} />
-          <meshBasicMaterial map={ledgerScreen()} toneMapped={false} />
+          <meshBasicMaterial ref={screen} map={ledgerScreen()} toneMapped={false} />
         </mesh>
       </>
     ),

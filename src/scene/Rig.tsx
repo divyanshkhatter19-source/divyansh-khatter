@@ -40,14 +40,30 @@ export function Rig() {
   useEffect(() => {
     shown.position = journey.position;
     let last = { x: 0, y: 0 };
-    const move = (e: PointerEvent) => {
-      pointer.x = (e.clientX / innerWidth) * 2 - 1;
-      pointer.y = 1 - (e.clientY / innerHeight) * 2;
-      pointer.speed = Math.min(1.6, pointer.speed + Math.hypot(pointer.x - last.x, pointer.y - last.y) * 2.4);
-      last = { x: pointer.x, y: pointer.y };
+    const follows = (at: { x: number; y: number }) => {
+      pointer.speed = Math.min(1.6, pointer.speed + Math.hypot(at.x - last.x, at.y - last.y) * 2.4);
+      last = at;
+      Object.assign(pointer, at);
+    };
+    const move = (e: PointerEvent) =>
+      follows({ x: (e.clientX / innerWidth) * 2 - 1, y: 1 - (e.clientY / innerHeight) * 2 });
+    // A finger that scrolls sends no pointer events, but the pigment should still part around it.
+    const touch = (e: TouchEvent) => {
+      const finger = e.touches[0];
+      if (!finger) return;
+      const at = { x: (finger.clientX / innerWidth) * 2 - 1, y: 1 - (finger.clientY / innerHeight) * 2 };
+      // A new touch starts where the finger lands. It did not travel there.
+      if (e.type === 'touchstart') last = at;
+      follows(at);
     };
     addEventListener('pointermove', move, { passive: true });
-    return () => removeEventListener('pointermove', move);
+    addEventListener('touchstart', touch, { passive: true });
+    addEventListener('touchmove', touch, { passive: true });
+    return () => {
+      removeEventListener('pointermove', move);
+      removeEventListener('touchstart', touch);
+      removeEventListener('touchmove', touch);
+    };
   }, []);
 
   // Runs first, so everything else in the frame sees the new camera.

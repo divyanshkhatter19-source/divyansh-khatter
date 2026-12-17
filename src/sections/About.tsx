@@ -1,7 +1,12 @@
 import { about } from '../content';
+import { showObject } from '../hooks/useScroll';
+import { isPhone } from '../phone';
 import { throwable } from '../state/stage';
 import { Button } from '../ui/Button';
 import { Still } from '../ui/Still';
+
+/** A gentler throw on a phone keeps the book inside the narrow screen as it opens. */
+const openBook = () => showObject('about', () => throwable.throw('about', isPhone() ? 0.45 : 1));
 
 export function About() {
   const { book, library, photo } = about;
@@ -25,7 +30,7 @@ export function About() {
           </div>
         </div>
         <div className="actions" data-reveal="items" data-needs-stage>
-          <Button variant="line" onClick={() => throwable.throw('about')}>
+          <Button variant="line" onClick={openBook}>
             Open the book
           </Button>
         </div>

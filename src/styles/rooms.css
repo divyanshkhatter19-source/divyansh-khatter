@@ -474,8 +474,36 @@ main {
     --measure: 35rem;
   }
 
+  /* The last room keeps its top open for the moon and the rooftops. The dark comes up with the words. */
+  :is([data-stage='loading'], [data-stage='live']) .room--contact {
+    --open: 46svh;
+    padding-top: var(--open);
+    padding-bottom: 1.25rem;
+    row-gap: 1.5rem;
+  }
+
   [data-stage='live'] .room--contact::before {
-    background: color-mix(in srgb, var(--raat) 40%, transparent);
+    background: linear-gradient(
+      transparent calc(var(--open) - 1rem),
+      color-mix(in srgb, var(--raat) 82%, transparent) calc(var(--open) + 5.5rem)
+    );
+    mask-image: none;
+  }
+
+  .room--contact .actions {
+    gap: 0.5rem;
+  }
+
+  .room--contact .btn {
+    padding-inline: 0.8rem;
+  }
+
+  .contact__lines {
+    margin-top: 1.25rem;
+  }
+
+  .footer__key {
+    display: none;
   }
 
   .room {
@@ -511,6 +539,11 @@ main {
     padding: 2.25rem var(--gutter) 3rem;
     border-radius: 2rem;
     background: var(--tint);
+  }
+
+  /* The flight starts later on a phone, so it needs more room to play. */
+  :is([data-stage='loading'], [data-stage='live']) .flight:not(.flight--work) {
+    height: 130svh;
   }
 
   .flight--work {

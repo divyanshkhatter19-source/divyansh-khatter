@@ -2,6 +2,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { useEffect } from 'react';
+import { isPhone } from '../phone';
 import { journey, rooms } from '../state/journey';
 
 let lenis: Lenis | null = null;
@@ -14,6 +15,27 @@ export const scrollToRoom = (id: string) => {
   if (!target) return;
   if (lenis) lenis.scrollTo(target, { duration: 2.2 });
   else target.scrollIntoView();
+};
+
+/** On a phone the object fills the screen down to here, and the words start below it. */
+const OBJECT_SHARE = 0.5;
+const SHOW_SECONDS = 0.9;
+/** The scroll slows down at the end, so the action can start just before it stops. */
+const ACT_AFTER_MS = 620;
+
+let showing = false;
+/** True while the page moves by itself to show an object. The header stays away, so it covers nothing. */
+export const isShowing = () => showing;
+
+/** On a phone the words slide over a room's object. This moves them off it first, then acts on it. */
+export const showObject = (id: string, act: () => void) => {
+  const words = document.querySelector(`#${id} .room__text`);
+  const covered = words ? innerHeight * OBJECT_SHARE - words.getBoundingClientRect().top : 0;
+  if (!isPhone() || covered <= 0) return act();
+  showing = true;
+  lenis?.scrollTo(scrollY - covered, { duration: SHOW_SECONDS });
+  setTimeout(act, ACT_AFTER_MS);
+  setTimeout(() => (showing = false), SHOW_SECONDS * 1000 + 150);
 };
 
 /** Smooth scroll, plus the link between scroll position and the journey through the palace. */
@@ -37,7 +59,8 @@ export function useScroll() {
       const reading = ScrollTrigger.create({
         trigger: section,
         start: i === 0 ? 'top top' : 'top 35%',
-        end: 'bottom 75%',
+        // The words cover the object on a phone, so there the reading motion plays before they do.
+        end: () => (i > 0 && isPhone() ? 'top -45%' : 'bottom 75%'),
         onUpdate: (st) => (journey.within[i] = st.progress),
         onRefresh: (st) => (journey.within[i] = st.progress),
       });
@@ -53,7 +76,8 @@ export function useScroll() {
         reading,
         ScrollTrigger.create({
           trigger: flight,
-          start: 'top 75%',
+          // On a phone the flight waits until the words are off the object, so you see it crumble.
+          start: () => (i > 1 && isPhone() ? 'top 20%' : 'top 75%'),
           end: 'bottom 35%',
           onUpdate: arrive,
           onRefresh: arrive,

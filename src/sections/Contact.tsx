@@ -49,7 +49,7 @@ export function Contact({ onToggleBuildInfo }: { onToggleBuildInfo: () => void }
         <p>{colophon}</p>
         <p className="footer__links">
           <button type="button" onClick={onToggleBuildInfo}>
-            Build info (press B)
+            Build info<span className="footer__key"> (press B)</span>
           </button>
           <a href="#intro">Back to sunrise</a>
         </p>

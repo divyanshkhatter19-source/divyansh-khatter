@@ -4,6 +4,7 @@ import { Color, PlaneGeometry, ShaderMaterial } from 'three';
 import hazeFragment from '../shaders/haze.frag.glsl?raw';
 import hazeVertex from '../shaders/haze.vert.glsl?raw';
 import { clamp, lerp } from '../motion';
+import { isPhone } from '../phone';
 import { now } from './daylight';
 import { portraitness, shown } from './Rig';
 
@@ -46,7 +47,8 @@ export function Haze() {
     uniforms.uStrength.value = (1 - clamp((away - 0.1) / 0.25)) * lerp(0.88, 0.87, now.night);
     uniforms.uPortrait.value = portrait;
     uniforms.uColumn.value = columnEdge(size.width) / size.width;
-    uniforms.uHeader.value = HEADER_PX / size.height;
+    // The phone header has its own backing, so at night the haze clears for the moon.
+    uniforms.uHeader.value = (HEADER_PX / size.height) * (isPhone() ? Math.max(0.01, 1 - now.night) : 1);
     uniforms.uColor.value.copy(now.horizon).lerp(white, 0.25 * (1 - now.night)).convertLinearToSRGB();
   });
 

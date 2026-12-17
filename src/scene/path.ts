@@ -1,5 +1,6 @@
 import { CatmullRomCurve3, Vector3 } from 'three';
 import { clamp, lerp, smooth } from '../motion';
+import { isPhone } from '../phone';
 import { rooms } from '../state/journey';
 import { at } from './at';
 
@@ -16,7 +17,7 @@ interface Stop {
   anchor: Vector3;
   camera: Vector3;
   /** Where the anchor lands on screen: -1 to 1, x right, y up. Landscape, then portrait. */
-  frame: { wide: [number, number]; tall: [number, number] };
+  frame: { wide: [number, number]; tall: [number, number]; phone?: [number, number] };
   /** Pulls the camera back on portrait screens so the object still fits. */
   tallZoom: number;
   /** Points the camera passes on the way here from the previous stop. */
@@ -79,7 +80,8 @@ export const stops: Stop[] = [
   {
     anchor: v(0, 8.5, LIBRARY_Z - 80),
     camera: v(0, 4.6, LIBRARY_Z - 31),
-    frame: { wide: [0.1, -0.1], tall: [0, 0.1] },
+    // On a phone the rooftops sit high, so they stay in view above the words.
+    frame: { wide: [0.1, -0.1], tall: [0, 0.1], phone: [0, 0.56] },
     tallZoom: 1,
     via: [{ camera: v(0, 2.8, LIBRARY_Z - 20), look: v(0, 3.4, LIBRARY_Z - 40) }],
   },
@@ -112,6 +114,8 @@ export interface Pose {
   zoom: number;
 }
 
+const tallFrame = ({ frame }: Stop) => (isPhone() && frame.phone) || frame.tall;
+
 /** Camera pose for a journey position. Whole numbers are rooms, fractions are flights. */
 export function poseAt(position: number, portrait: number, out: Pose): Pose {
   const p = clamp(position, 0, stops.length - 1);
@@ -129,8 +133,8 @@ export function poseAt(position: number, portrait: number, out: Pose): Pose {
   // Objects sit beside the text while you read, and gates are centred while you fly.
   const centred = Math.sin(Math.PI * raw) ** 2;
   for (const axis of [0, 1] as const) {
-    const a = lerp(from.frame.wide[axis], from.frame.tall[axis], portrait);
-    const b = lerp(to.frame.wide[axis], to.frame.tall[axis], portrait);
+    const a = lerp(from.frame.wide[axis], tallFrame(from)[axis], portrait);
+    const b = lerp(to.frame.wide[axis], tallFrame(to)[axis], portrait);
     out.frame[axis] = lerp(a, b, t) * (1 - centred);
   }
   out.zoom = lerp(1, lerp(from.tallZoom, to.tallZoom, t), portrait * (1 - centred));

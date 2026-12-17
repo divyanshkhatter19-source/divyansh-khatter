@@ -1,5 +1,6 @@
 import { type RefObject, useEffect, useRef } from 'react';
 import { nav, person } from '../content';
+import { isShowing } from '../hooks/useScroll';
 
 const MENU_ID = 'site-menu';
 
@@ -11,7 +12,7 @@ function useHideOnScroll(ref: RefObject<HTMLElement | null>) {
       if (ref.current) ref.current.dataset.afloat = String(scrollY > innerHeight * 0.4);
       const moved = scrollY - last;
       if (Math.abs(moved) < 6) return;
-      if (ref.current) ref.current.dataset.hidden = String(moved > 0 && scrollY > innerHeight * 0.2);
+      if (ref.current) ref.current.dataset.hidden = String(isShowing() || (moved > 0 && scrollY > innerHeight * 0.2));
       last = scrollY;
     };
     addEventListener('scroll', onScroll, { passive: true });

@@ -1,4 +1,5 @@
 import type { Project } from '../content';
+import { showObject } from '../hooks/useScroll';
 import { throwable } from '../state/stage';
 import { Button } from '../ui/Button';
 import { Still } from '../ui/Still';
@@ -22,7 +23,7 @@ export function CaseStudy({ project, onShowScreens }: Props) {
 
         <div className="actions" data-reveal="items">
           <Button href={project.liveUrl}>Visit {project.name}</Button>
-          <Button variant="line" onClick={() => throwable.throw(project.id)} data-needs-stage>
+          <Button variant="line" onClick={() => showObject(project.id, () => throwable.throw(project.id))} data-needs-stage>
             Throw the {project.object.label}
           </Button>
         </div>

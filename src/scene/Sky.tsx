@@ -7,6 +7,7 @@ import {
   Fog,
   type HemisphereLight,
   type Mesh,
+  type PerspectiveCamera,
   ShaderMaterial,
   Vector3,
 } from 'three';
@@ -15,6 +16,7 @@ import skyVertex from '../shaders/sky.vert.glsl?raw';
 import { lerp } from '../motion';
 import { journey, roomIndex } from '../state/journey';
 import { now, setDaylight } from './daylight';
+import { placeMoon } from './moon';
 import type { Quality } from './quality';
 import { shown } from './Rig';
 
@@ -27,7 +29,7 @@ export function Sky({ quality }: { quality: Quality }) {
   const dome = useRef<Mesh>(null);
   const sun = useRef<DirectionalLight>(null);
   const ambient = useRef<HemisphereLight>(null);
-  const { camera } = useThree();
+  const { camera, size } = useThree();
 
   const uniforms = useMemo(
     () => ({
@@ -56,6 +58,7 @@ export function Sky({ quality }: { quality: Quality }) {
 
   useFrame(() => {
     setDaylight(shown.position, journey.within[SUNDIAL] ?? 0.5);
+    placeMoon(camera as PerspectiveCamera, size.height);
     // The shader writes straight to the screen, so colours go in as sRGB.
     uniforms.uTop.value.copy(now.top).convertLinearToSRGB();
     uniforms.uHorizon.value.copy(now.horizon).convertLinearToSRGB();
