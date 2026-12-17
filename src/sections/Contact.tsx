@@ -35,13 +35,20 @@ export function Contact({ onToggleBuildInfo }: { onToggleBuildInfo: () => void }
           <a href={person.phone.url}>{person.phone.label}</a>
         </p>
         <div className="actions" data-reveal="items">
-          <Button href={`mailto:${person.email}`}>Email me</Button>
-          <Button variant="line" onClick={copyEmail}>
-            <span aria-live="polite">{copied ? 'Email copied' : 'Copy email'}</span>
-          </Button>
-          <Button variant="line" href={person.github}>
-            GitHub
-          </Button>
+          <div className="actions__pair">
+            <Button href={`mailto:${person.email}`}>Email me</Button>
+            <Button variant="line" onClick={copyEmail}>
+              <span aria-live="polite">{copied ? 'Email copied' : 'Copy email'}</span>
+            </Button>
+          </div>
+          <div className="actions__pair">
+            <Button variant="line" href={person.github}>
+              GitHub
+            </Button>
+            <Button variant="line" href={person.linkedin}>
+              LinkedIn
+            </Button>
+          </div>
         </div>
       </div>
       <Still room="contact" alt="A moon over rooftops with lit windows at night" />

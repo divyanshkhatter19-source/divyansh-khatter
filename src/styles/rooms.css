@@ -173,6 +173,12 @@ main {
   margin-top: 2rem;
 }
 
+/* Two buttons that move to the next row together. */
+.actions__pair {
+  display: flex;
+  gap: inherit;
+}
+
 /* Hero */
 
 .hero {

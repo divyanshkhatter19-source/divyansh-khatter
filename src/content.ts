@@ -72,6 +72,7 @@ export const person = {
   hint: 'Drag any 3D object.',
   email: 'divyanshkhatter19@gmail.com',
   github: 'https://github.com/divyanshkhatter19-source',
+  linkedin: 'https://www.linkedin.com/in/divyansh-khatter-732903432',
   phone: { label: '+91 99825 44221', url: 'tel:+919982544221' },
   /** TODO: link to the resume. The Resume button appears as soon as this is not empty. */
   resumeUrl: '',

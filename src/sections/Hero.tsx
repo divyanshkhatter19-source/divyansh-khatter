@@ -19,6 +19,9 @@ export function Hero() {
           <Button variant="line" href={person.github}>
             GitHub
           </Button>
+          <Button variant="line" href={person.linkedin}>
+            LinkedIn
+          </Button>
           <Button variant="line" href="#contact">
             Contact
           </Button>
