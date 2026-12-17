@@ -57,7 +57,7 @@ export interface Skill {
 export const site = {
   title: 'Divyansh Khatter, web developer and designer',
   description:
-    'Divyansh Khatter designs and builds websites and web apps. He founded a small company, Divora, and studies CS & AI. See four live projects inside a 3D palace.',
+    'Divyansh Khatter designs and builds websites and web apps. He founded a company, Divora, and studies CS & AI. See four live projects inside a 3D palace.',
   url: 'https://divyansh-khatter.vercel.app',
 } as const;
 
@@ -277,7 +277,7 @@ export const skills: { main: Skill[]; also: { name: string; skills: Skill[] }; n
 };
 
 export const divora = {
-  heading: 'I also run a small company.',
+  heading: 'I also run a company.',
   body: 'I founded Divora. We design and develop websites for businesses in India.',
   url: 'https://divorawebstudio.in/',
 };
@@ -342,7 +342,7 @@ export const about = {
 
 export const contact = {
   heading: 'Let’s build something.',
-  body: 'I’m open to front-end, full-stack, UI/UX and product design roles. I also build websites for businesses through my small company, Divora. Tell me what you need.',
+  body: 'I’m open to front-end, full-stack, UI/UX and product design roles. I also build websites for businesses through my company, Divora. Tell me what you need.',
 };
 
 export const colophon =
