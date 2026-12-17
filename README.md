@@ -2,7 +2,7 @@
 
 Live: https://divyansh-khatter.vercel.app
 
-My portfolio is one day in a pink-city palace in Jaipur. Scrolling moves a camera from sunrise to night, with a room for each section. You can pick up the 3D objects and throw them.
+My portfolio is one day in a palace in Jaipur. Scrolling moves a camera from sunrise to night, with a room for each section. You can pick up the 3D objects and throw them.
 
 ## What is inside
 

@@ -24,7 +24,7 @@ interface Hour {
 }
 
 const hours: Hour[] = [
-  { top: '#f58fae', horizon: '#ffe0b8', sun: '#ffd9a0', sunPower: 2.5, sky: '#ffd5dc', bounce: '#f0a0b0', ambient: 2.0, azimuth: 112, elevation: 24, disc: [17, 15] },
+  { top: '#ffb08a', horizon: '#ffe2bd', sun: '#ffd9a0', sunPower: 2.5, sky: '#ffe9d6', bounce: '#f2c39a', ambient: 2.0, azimuth: 112, elevation: 24, disc: [17, 15] },
   { top: '#f7a6b8', horizon: '#ffd9d3', sun: '#fff0d2', sunPower: 2.6, sky: '#ffe0e2', bounce: '#f0a5b2', ambient: 1.9, azimuth: 116, elevation: 38, disc: [10, 60] },
   { top: '#a9dcc0', horizon: '#eaf6dc', sun: '#fff8e0', sunPower: 2.7, sky: '#e6f6e4', bounce: '#a8d0a2', ambient: 1.9, azimuth: 108, elevation: 47, disc: [0, 70] },
   { top: '#7fcbdc', horizon: '#d8f1f0', sun: '#fffbea', sunPower: 2.7, sky: '#dff4f7', bounce: '#8fc9d2', ambient: 1.9, azimuth: 110, elevation: 50, disc: [0, 70] },

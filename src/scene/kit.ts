@@ -1,5 +1,4 @@
 import type { BufferGeometry } from 'three';
-import { at } from './at';
 import { buildBrackets, buildCookie, buildLedger, buildMarker, buildMolecule, buildStack } from './objects/geometry';
 import {
   buildBay,
@@ -10,6 +9,7 @@ import {
   buildLibrary,
   buildParapet,
   buildSundial,
+  courtPaint,
   gates,
   shelveBooks,
 } from './palace/courts';
@@ -52,7 +52,7 @@ export async function buildKit(onProgress: (done: number) => void): Promise<Kit>
   const gateParts: BufferGeometry[] = [];
   for (const paint of gates) gateParts.push(await step(() => buildGate(paint)));
   const courts: BufferGeometry[] = [];
-  for (let i = 0; i < COURTS; i++) courts.push(await step(() => buildCourt(at(gates, i))));
+  for (let i = 0; i < COURTS; i++) courts.push(await step(() => buildCourt(courtPaint(i))));
 
   return {
     gates: gateParts,

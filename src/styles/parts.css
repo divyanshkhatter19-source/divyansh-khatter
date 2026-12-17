@@ -345,7 +345,7 @@
   inset: 0;
   z-index: 0;
   overflow: hidden;
-  background: linear-gradient(#f7a9bb, #fbcdc6 55%, #ffe3bd);
+  background: linear-gradient(#ffb08a, var(--tint-intro) 55%, #ffe9cf);
   transition: opacity var(--t-base) var(--ease-respond) var(--t-scene);
 }
 

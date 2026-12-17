@@ -32,7 +32,7 @@ export function Hero() {
           )}
         </div>
       </div>
-      <Still room="intro" alt="A pink palace facade at sunrise with six floating objects in front of it" />
+      <Still room="intro" alt="A blue palace front at sunrise with six floating objects in front of it" />
     </section>
   );
 }

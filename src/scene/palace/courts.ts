@@ -10,8 +10,13 @@ export interface GatePaint {
   bands: [string, string, string, string];
 }
 
+/** The first gate and the palace front, after Jaipur's blue pottery. */
+const pottery: GatePaint = { wall: '#7dabec', bands: ['#fffaf0', '#3d70d8', '#d3eef5', '#3fb4c4'] };
+/** The pink city waits behind the blue gate. */
+const pinkCity: GatePaint = { wall: '#f2a0b2', bands: ['#fff4ee', '#c92f66', '#ffd9de', '#e4577f'] };
+
 export const gates: GatePaint[] = [
-  { wall: '#f2a0b2', bands: ['#fff4ee', '#c92f66', '#ffd9de', '#e4577f'] },
+  pottery,
   { wall: '#9fd0a0', bands: ['#fff8ea', '#1f7a55', '#d8efd0', '#4fa873'] },
   { wall: '#86cad8', bands: ['#fff8ee', '#0b5a78', '#cdeef0', '#1f8fae'] },
   { wall: '#b9a8e4', bands: ['#fffaf0', '#57409c', '#e6defb', '#8068c4'] },
@@ -19,6 +24,9 @@ export const gates: GatePaint[] = [
   { wall: '#ffb273', bands: ['#fff2e0', '#b93a4e', '#ffd9b0', '#e06a4a'] },
   { wall: '#e79ab4', bands: ['#fff4ee', '#8d2f63', '#ffd9de', '#c9527f'] },
 ];
+
+/** A court wears the colour of its gate, except the first. */
+export const courtPaint = (i: number) => (i === 0 ? pinkCity : at(gates, i));
 
 export const GATE = { width: 5.6, height: 7 };
 const HALF_WIDTH = 10;
@@ -93,11 +101,13 @@ export function buildCourt(paint: GatePaint, length = COURT): BufferGeometry {
   return m.build();
 }
 
+const FRONT = { trim: '#fff6ea', dome: '#ffc23d' };
+
 /** The palace front: tiers of small domed bay windows, after the Hawa Mahal. */
 export function buildFacade(): { walls: BufferGeometry; bays: { x: number; y: number; z: number; scale: number }[] } {
   const m = new Mason();
-  const wall = '#f094a8';
-  const trim = '#ffe9e4';
+  const wall = '#84b0ee';
+  const { trim } = FRONT;
   const bays: { x: number; y: number; z: number; scale: number }[] = [];
 
   const tiers = [
@@ -128,21 +138,21 @@ export function buildFacade(): { walls: BufferGeometry; bays: { x: number; y: nu
   for (const side of [-1, 1]) {
     m.add(new CylinderGeometry(2.3, 2.5, 14.4, 8), wall, side * 24.4, 7.2, -1);
     m.add(new CylinderGeometry(2.7, 2.7, 0.4, 8), trim, side * 24.4, 14.4, -1);
-    m.add(dome(2.2), '#d8567c', side * 24.4, 14.6, -1);
+    m.add(dome(2.2), FRONT.dome, side * 24.4, 14.6, -1);
   }
-  for (const x of [-4, 0, 4]) m.add(dome(x === 0 ? 1.5 : 0.9), '#d8567c', x, 20.6, -1.4);
+  for (const x of [-4, 0, 4]) m.add(dome(x === 0 ? 1.5 : 0.9), FRONT.dome, x, 20.6, -1.4);
   return { walls: m.build(), bays };
 }
 
 /** One bay window, instanced across the facade. */
 export function buildBay(): BufferGeometry {
   const m = new Mason();
-  m.box(1.5, 2, 0.7, '#f7adbb', 0, 0, 0.1);
-  m.box(1.72, 0.16, 1, '#ffe9e4', 0, -0.12, 0.15);
-  m.box(1.72, 0.14, 1, '#ffe9e4', 0, 1.98, 0.15);
+  m.box(1.5, 2, 0.7, '#a5c7f4', 0, 0, 0.1);
+  m.box(1.72, 0.16, 1, FRONT.trim, 0, -0.12, 0.15);
+  m.box(1.72, 0.14, 1, FRONT.trim, 0, 1.98, 0.15);
   m.add(archBand(0.72, 1.42, 0.12, 0.2), '#fff4ee', 0, 0.28, 0.42);
-  m.box(0.62, 1.2, 0.05, '#a85a7e', 0, 0.3, 0.46);
-  m.add(dome(0.56), '#d8567c', 0, 2.1, 0.12);
+  m.box(0.62, 1.2, 0.05, '#3563c4', 0, 0.3, 0.46);
+  m.add(dome(0.56), FRONT.dome, 0, 2.1, 0.12);
   return m.build();
 }
 
