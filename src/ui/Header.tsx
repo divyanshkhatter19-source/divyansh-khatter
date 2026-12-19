@@ -49,6 +49,9 @@ export function Header() {
           if (e.target instanceof HTMLAnchorElement) e.currentTarget.hidePopover();
         }}
       >
+        <button className="menu__close" type="button" popoverTarget={MENU_ID} popoverTargetAction="hide">
+          Close
+        </button>
         <ul>{links}</ul>
       </nav>
     </header>

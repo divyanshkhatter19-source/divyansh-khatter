@@ -116,6 +116,30 @@ export interface Pose {
 
 const tallFrame = ({ frame }: Stop) => (isPhone() && frame.phone) || frame.tall;
 
+/** On a wide layout the words keep the left column, so on a tall screen the object only moves further right. */
+const BESIDE_TALL = 0.5;
+/** A phone held sideways shows the object in a short strip above the words, so the camera stands back. */
+const SIDEWAYS_ZOOM = 1.3;
+
+/** The intro and the terrace have no panel of words, so they follow the screen's shape. */
+export const isOpen = (index: number) => index === 0 || index === stops.length - 1;
+
+/**
+ * Where a stop's object sits on screen. A room with a panel follows the layout instead of the screen's
+ * shape: its object sits beside the words on a wide layout and above them on a phone, either way up.
+ */
+function placeAt(stop: Stop, index: number, portrait: number, axis: 0 | 1): number {
+  if (isOpen(index)) return lerp(stop.frame.wide[axis], tallFrame(stop)[axis], portrait);
+  if (isPhone()) return tallFrame(stop)[axis];
+  return axis === 0 ? lerp(stop.frame.wide[0], BESIDE_TALL, portrait) : stop.frame.wide[1];
+}
+
+/** How far back the camera stands, so the object still fits its share of the screen. */
+function zoomAt(stop: Stop, index: number, portrait: number): number {
+  if (!isOpen(index) && isPhone()) return lerp(SIDEWAYS_ZOOM, stop.tallZoom, portrait);
+  return lerp(1, stop.tallZoom, portrait);
+}
+
 /** Camera pose for a journey position. Whole numbers are rooms, fractions are flights. */
 export function poseAt(position: number, portrait: number, out: Pose): Pose {
   const p = clamp(position, 0, stops.length - 1);
@@ -132,11 +156,8 @@ export function poseAt(position: number, portrait: number, out: Pose): Pose {
 
   // Objects sit beside the text while you read, and gates are centred while you fly.
   const centred = Math.sin(Math.PI * raw) ** 2;
-  for (const axis of [0, 1] as const) {
-    const a = lerp(from.frame.wide[axis], tallFrame(from)[axis], portrait);
-    const b = lerp(to.frame.wide[axis], tallFrame(to)[axis], portrait);
-    out.frame[axis] = lerp(a, b, t) * (1 - centred);
-  }
-  out.zoom = lerp(1, lerp(from.tallZoom, to.tallZoom, t), portrait * (1 - centred));
+  for (const axis of [0, 1] as const)
+    out.frame[axis] = lerp(placeAt(from, i, portrait, axis), placeAt(to, i + 1, portrait, axis), t) * (1 - centred);
+  out.zoom = lerp(1, lerp(zoomAt(from, i, portrait), zoomAt(to, i + 1, portrait), t), 1 - centred);
   return out;
 }

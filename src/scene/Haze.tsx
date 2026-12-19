@@ -6,6 +6,7 @@ import hazeVertex from '../shaders/haze.vert.glsl?raw';
 import { clamp, lerp } from '../motion';
 import { isPhone } from '../phone';
 import { now } from './daylight';
+import { isOpen } from './path';
 import { portraitness, shown } from './Rig';
 
 const HEADER_PX = 130;
@@ -45,7 +46,11 @@ export function Haze() {
     const portrait = portraitness(size.width, size.height);
     // Clear air while flying, haze while there are words to read.
     uniforms.uStrength.value = (1 - clamp((away - 0.1) / 0.25)) * lerp(0.88, 0.87, now.night);
-    uniforms.uPortrait.value = portrait;
+    // A phone brings its words up from below in a panel, even held sideways; its intro and terrace follow the
+    // screen's shape. A wide layout keeps its words in the left column, except the intro on a tall screen, where
+    // the name sits below the objects.
+    const room = Math.round(shown.position);
+    uniforms.uPortrait.value = isPhone() ? (isOpen(room) ? portrait : 1) : room === 0 ? portrait : 0;
     uniforms.uColumn.value = columnEdge(size.width) / size.width;
     // The phone header has its own backing, so at night the haze clears for the moon.
     uniforms.uHeader.value = (HEADER_PX / size.height) * (isPhone() ? Math.max(0.01, 1 - now.night) : 1);

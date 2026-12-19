@@ -52,6 +52,12 @@ export function useScroll() {
     gsap.ticker.add(raf);
     gsap.ticker.lagSmoothing(0);
 
+    // Android paints its browser bar in the theme colour. It follows the room, so the bar darkens with the night.
+    const bar = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    const page = getComputedStyle(document.documentElement);
+    const tints = rooms.map((id) => page.getPropertyValue(`--tint-${id}`).trim());
+    let barRoom = 0;
+
     const arrivals: number[] = rooms.map((_, i) => (i === 0 ? 1 : 0));
     const triggers = rooms.flatMap((id, i) => {
       const section = document.getElementById(id);
@@ -71,6 +77,12 @@ export function useScroll() {
         arrivals[i] = st.progress;
         journey.position = arrivals.reduce((sum, p) => sum + p, -1);
         document.documentElement.dataset.time = journey.position > rooms.length - 1.45 ? 'night' : 'day';
+        const room = Math.round(journey.position);
+        const tint = tints[room];
+        if (bar && tint && room !== barRoom) {
+          barRoom = room;
+          bar.content = tint;
+        }
       };
       return [
         reading,

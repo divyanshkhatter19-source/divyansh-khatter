@@ -38,7 +38,8 @@
   --ink: var(--jamun);
   --ink-soft: var(--jamun-soft);
 
-  --gutter: clamp(1.25rem, 5vw, 6rem);
+  /* A phone held sideways has its notch on one side, so the words keep clear of both. */
+  --gutter: max(clamp(1.25rem, 5vw, 6rem), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
   --measure: min(35rem, 46vw);
 
   --step-0: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);

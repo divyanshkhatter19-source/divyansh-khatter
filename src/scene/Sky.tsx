@@ -58,7 +58,7 @@ export function Sky({ quality }: { quality: Quality }) {
 
   useFrame(() => {
     setDaylight(shown.position, journey.within[SUNDIAL] ?? 0.5);
-    placeMoon(camera as PerspectiveCamera, size.height);
+    placeMoon(camera as PerspectiveCamera, size.width, size.height);
     // The shader writes straight to the screen, so colours go in as sRGB.
     uniforms.uTop.value.copy(now.top).convertLinearToSRGB();
     uniforms.uHorizon.value.copy(now.horizon).convertLinearToSRGB();

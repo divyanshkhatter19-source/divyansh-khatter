@@ -12,6 +12,11 @@
   clip-path: circle(150% at 74% 58%);
 }
 
+.world__view {
+  position: absolute;
+  inset: 0;
+}
+
 /* A sideways drag throws an object. An up or down drag still scrolls the page. */
 .world canvas {
   touch-action: pan-y !important;
@@ -121,6 +126,22 @@ main {
   font-stretch: 112%;
   letter-spacing: -0.03em;
   max-width: 13ch;
+}
+
+/* On a narrow or upright screen the grain stream crosses the title, so the title carries a patch of morning haze. */
+@media (max-width: 899px), (orientation: portrait) {
+  [data-stage='live'] .flight__title {
+    position: relative;
+    isolation: isolate;
+  }
+
+  [data-stage='live'] .flight__title::before {
+    content: '';
+    position: absolute;
+    inset: -2.5rem -3rem;
+    z-index: -1;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--chalk) 76%, transparent) 55%, transparent);
+  }
 }
 
 [data-stage='live'] .room {
@@ -363,7 +384,7 @@ main {
   display: grid;
   grid-template-columns: 13rem minmax(0, 1fr);
   gap: 2rem;
-  align-items: end;
+  align-items: start;
 }
 
 .about__words {
@@ -438,6 +459,21 @@ main {
   max-width: 34rem;
 }
 
+/* On a wide screen the footer runs over the lit terrace, so it stands on its own strip of night. */
+@media (min-width: 900px) {
+  [data-stage='live'] .footer {
+    position: relative;
+  }
+
+  [data-stage='live'] .footer::before {
+    content: '';
+    position: absolute;
+    inset: -4rem calc(-1 * var(--gutter)) -2rem;
+    z-index: -1;
+    background: linear-gradient(to top, color-mix(in srgb, var(--raat) 74%, transparent) calc(100% - 4rem), transparent);
+  }
+}
+
 .footer__links {
   display: flex;
   flex-wrap: wrap;
@@ -488,10 +524,11 @@ main {
     row-gap: 1.5rem;
   }
 
+  /* The dark is already deep where the heading starts, so lit windows do not show between its letters. */
   [data-stage='live'] .room--contact::before {
     background: linear-gradient(
-      transparent calc(var(--open) - 1rem),
-      color-mix(in srgb, var(--raat) 82%, transparent) calc(var(--open) + 5.5rem)
+      transparent calc(var(--open) - 6rem),
+      color-mix(in srgb, var(--raat) 82%, transparent) calc(var(--open) + 1rem)
     );
     mask-image: none;
   }
@@ -524,6 +561,11 @@ main {
 
   .hero__name {
     font-size: clamp(3.4rem, 17.4vw, 8.5rem);
+  }
+
+  /* On a wide phone or a tablet the panel spans the screen, but lines stay short enough to read. */
+  .room__text > * {
+    max-width: var(--measure);
   }
 
   .hero__pitch {
@@ -582,5 +624,31 @@ main {
 
   .portrait {
     width: min(62vw, 15rem);
+  }
+}
+
+/* Upright, the objects float above the name. A short screen lets the words run past the fold instead of over them. */
+@media (max-width: 899px) and (orientation: portrait) {
+  .room--intro {
+    padding-top: max(5.5rem, 38svh);
+  }
+}
+
+/* Sideways, the words keep the left half and the objects the right. A big phone held sideways is wide enough
+   for the laptop layout but too short for its type, so it follows the same rule. */
+@media (max-width: 899px) and (orientation: landscape), (orientation: landscape) and (max-height: 500px) {
+  :is([data-stage='loading'], [data-stage='live']) .hero {
+    max-width: 52%;
+  }
+
+  .hero__name {
+    font-size: clamp(2.75rem, 9.6vw, 8.5rem);
+  }
+}
+
+/* The B key needs a keyboard, so a touch screen does not mention it. */
+@media (hover: none) {
+  .footer__key {
+    display: none;
   }
 }

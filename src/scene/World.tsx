@@ -1,9 +1,11 @@
+import './quiet';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { NeutralToneMapping, PCFShadowMap } from 'three';
 import { renderStats, stage } from '../state/stage';
 import { Haze } from './Haze';
 import { buildKit, type Kit } from './kit';
+import { ledgerPainted } from './ledgerScreen';
 import { Palace } from './Palace';
 import { pause } from './pause';
 import { Pigment } from './Pigment';
@@ -97,8 +99,11 @@ export default function World({ onOpenProject }: Props) {
   useEffect(() => {
     let cancelled = false;
     const build = async () => {
+      // The screenshot downloads while the palace is built.
+      const screen = ledgerPainted();
       const kit = await buildKit((done) => stage.set({ progress: 0.15 + done * 0.35 }));
       const atlas = await buildAtlas(kit, quality.particles, (done) => stage.set({ progress: 0.5 + done * 0.4 }));
+      await screen;
       if (cancelled) atlas.texture.dispose();
       else setBuilt({ kit, atlas });
     };
@@ -122,21 +127,27 @@ export default function World({ onOpenProject }: Props) {
   ];
 
   return (
-    <div className="world" role="img" aria-label="A palace in Jaipur that you fly through as you scroll. Each project has an object you can throw.">
-      <Canvas
-        frameloop={ready ? 'always' : 'never'}
-        shadows={{ type: PCFShadowMap }}
-        dpr={[1, quality.maxDpr]}
-        camera={{ fov: 38, near: 0.3, far: 260 }}
-        gl={{ antialias: true, powerPreference: 'high-performance', toneMapping: NeutralToneMapping }}
-        onCreated={({ gl }) => {
-          const canvas = gl.domElement;
-          // React Three Fiber also drops the context itself after unmounting. That one is not a fault.
-          canvas.addEventListener('webglcontextlost', () => canvas.isConnected && restartWorld(), { once: true });
-        }}
+    <aside className="world" aria-label="3D scene">
+      <div
+        className="world__view"
+        role="img"
+        aria-label="A palace in Jaipur that you fly through as you scroll. Each project has an object you can throw."
       >
-        <Assembly parts={parts} onReady={start} />
-      </Canvas>
-    </div>
+        <Canvas
+          frameloop={ready ? 'always' : 'never'}
+          shadows={{ type: PCFShadowMap }}
+          dpr={[1, quality.maxDpr]}
+          camera={{ fov: 38, near: 0.3, far: 260 }}
+          gl={{ antialias: true, powerPreference: 'high-performance', toneMapping: NeutralToneMapping }}
+          onCreated={({ gl }) => {
+            const canvas = gl.domElement;
+            // React Three Fiber also drops the context itself after unmounting. That one is not a fault.
+            canvas.addEventListener('webglcontextlost', () => canvas.isConnected && restartWorld(), { once: true });
+          }}
+        >
+          <Assembly parts={parts} onReady={start} />
+        </Canvas>
+      </div>
+    </aside>
   );
 }

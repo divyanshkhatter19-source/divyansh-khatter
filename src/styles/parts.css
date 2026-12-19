@@ -102,12 +102,49 @@
 .menu {
   border: 0;
   margin: 0;
-  inset: auto 0.75rem 0.75rem;
+  inset: auto 0.75rem max(0.75rem, env(safe-area-inset-bottom, 0px));
   width: auto;
   padding: 1.25rem 1.5rem;
   border-radius: 1.75rem;
   background: var(--jamun);
   color: var(--chalk);
+  box-shadow: 0 1.5rem 3rem -1rem rgb(0 0 0 / 0.45);
+  transition:
+    translate var(--t-base) var(--ease-settle),
+    opacity var(--t-quick) var(--ease-respond),
+    overlay var(--t-base) allow-discrete,
+    display var(--t-base) allow-discrete;
+}
+
+/* It rises from under the thumb, and the page behind it dims. */
+.menu:not(:popover-open) {
+  translate: 0 1.5rem;
+  opacity: 0;
+}
+
+@starting-style {
+  .menu:popover-open {
+    translate: 0 1.5rem;
+    opacity: 0;
+  }
+}
+
+.menu::backdrop {
+  background: color-mix(in srgb, var(--raat) 45%, transparent);
+}
+
+.menu__close {
+  position: absolute;
+  top: 1.1rem;
+  right: 1.1rem;
+  min-height: 2.75rem;
+  padding: 0.4rem 1.1rem;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font-weight: 700;
+  cursor: pointer;
 }
 
 .menu a {
@@ -335,6 +372,7 @@
 
   .screens-dialog__img--phone {
     width: 62%;
+    align-self: center;
   }
 }
 
@@ -443,6 +481,18 @@
   color: var(--chalk);
   font-size: 1rem;
   --ink: var(--chalk);
+  /* It opens over the night sky too, where only its edge sets it apart. */
+  border: 1px solid color-mix(in srgb, var(--chalk) 18%, transparent);
+  box-shadow: 0 1.5rem 3rem -1rem rgb(0 0 0 / 0.5);
+}
+
+@media (max-width: 899px) {
+  .build {
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+    width: auto;
+  }
 }
 
 .build__bar {

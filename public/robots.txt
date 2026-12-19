@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://divyansh-khatter.vercel.app/sitemap.xml
